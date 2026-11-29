@@ -187,6 +187,31 @@ details.sec>summary{list-style:none;cursor:pointer;font-weight:700;font-size:16p
  #steps{grid-row:2;grid-column:1;border-right:0;border-top:1px solid var(--line);border-bottom:0;padding:6px 8px}
  .panel{grid-area:auto;position:absolute;top:auto;left:0;right:0;bottom:58px;width:auto;z-index:20;display:block;height:74%;max-height:74%;padding-top:4px;overflow:auto;border-radius:16px 16px 0 0;box-shadow:0 -10px 40px #0003;border:0;transform:translateY(110%);transition:transform .2s;background:var(--chrome)}
  .panel:not(.open){visibility:hidden;pointer-events:none;transform:translateY(calc(100% + 80px))}.panel.open{transform:none}.tabs{margin-left:2px}.tabs a{padding:6px 8px;font-size:12.5px}#redo,#prt{display:none!important}.ctx>*{flex:none}.top{gap:4px;padding:0 8px}.brand{display:none}.dl span{display:none}#dbBtn{display:none}}
+.app{grid-template-columns:76px auto minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important}
+#rail2{grid-column:1;grid-row:1;background:var(--chrome);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:10px 0;gap:4px;overflow:auto}
+#rail2 button{width:66px;border:0;background:none;border-radius:12px;padding:9px 2px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--mute);cursor:pointer}
+#rail2 button svg{width:24px;height:24px}#rail2 button:hover{color:var(--ink);background:var(--hov)}
+#rail2 button[aria-pressed=true]{color:var(--acc);background:var(--accbg)}
+.panel{grid-column:2!important;grid-row:1!important;width:330px!important}.panel.closed{display:none}
+.ws{grid-column:3!important;grid-row:1!important;grid-template-rows:auto auto minmax(0,1fr) auto!important}
+.vbar{display:flex;align-items:center;gap:8px;padding:8px 14px;background:var(--ws);font-size:14px;color:var(--mute);flex-wrap:wrap}
+.vbar b{color:var(--ink)}.vbar .zoom{position:static;box-shadow:0 0 0 1px var(--line)}.vbar .nav{width:34px;height:34px;font-size:22px;border:1px solid var(--line);background:var(--chrome);border-radius:8px;color:var(--ink)}
+#viewBtn{min-height:36px}
+.strip{display:flex;gap:10px;overflow-x:auto;padding:10px 14px;background:var(--chrome);border-top:1px solid var(--line)}
+.th{flex:none;border:2px solid transparent;border-radius:10px;background:none;padding:4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--mute);width:118px}
+.th.on{border-color:var(--acc);color:var(--ink)}.th:hover{background:var(--hov)}.th canvas{border-radius:3px;box-shadow:0 0 0 1px var(--line);background:#fff}.th span{max-width:106px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.th.add{justify-content:center;border:2px dashed var(--line);min-height:70px;font-weight:600;color:var(--acc)}
+.dlp{position:absolute;right:0;top:0;bottom:0;width:380px;z-index:30;background:var(--chrome);box-shadow:-10px 0 40px #0002;overflow:auto;padding:16px 18px 30px;border-left:1px solid var(--line)}
+.dlh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.dlh b{font-size:18px}
+.dlp section{padding:14px 0;border-top:1px solid var(--line)}.dlp h2{font-size:16px;margin:0 0 10px}
+.hsbody{max-width:560px;margin:0 auto;text-align:left;background:var(--chrome);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hsbody section{padding:0}.hsbody h2{display:none}
+.hsrow{display:flex;gap:10px;justify-content:center;margin-top:20px}
+.lay{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto!important}
+ #rail2{grid-column:1;grid-row:2;flex-direction:row;justify-content:space-around;padding:4px;border-right:0;border-top:1px solid var(--line)}#rail2 button{width:auto;flex:1;font-size:11px;padding:6px 2px}
+ .ws{grid-column:1!important;grid-row:1!important}.panel.closed{display:block}.panel{width:auto!important}
+ .dlp{left:0;width:auto}.vbar .zoom{display:none}.strip{padding:6px 8px}.th{width:92px}.vbar{padding:6px 8px;font-size:13px}}
 </style>
 <style id="pageStyle"></style>
 </head>
@@ -199,10 +224,16 @@ details.sec>summary{list-style:none;cursor:pointer;font-weight:700;font-size:16p
 <button class="ib" id="redo" title="Refazer (Ctrl+Shift+Z)" aria-label="Refazer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
 <button class="ib" id="prt" title="Imprimir" aria-label="Imprimir" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg></button>
 <button class="ib" id="dbBtn" title="Banco de autoridades e configurações" aria-label="Banco de autoridades"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></button>
-<button class="dl" id="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Baixar PDF</span></button>
+<button class="dl" id="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Baixar</span></button>
 </header>
 <div class="app">
-<nav id="steps" aria-label="Passos"><button data-s="papel"><b>1</b>Papel</button><button data-s="conteudo"><b>2</b><span id="s1lbl">Nomes</span></button><button data-s="visual"><b>3</b>Aparência</button><button data-s="imprimir"><b>4</b>Imprimir</button></nav>
+<nav id="rail2" aria-label="Menu">
+<button data-rr="nomes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg><span id="r1lbl">Nomes</span></button>
+<button data-rr="modelos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>Modelos</button>
+<button data-rr="elementos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="7.5" r="4.5"/><path d="M13 21h8l-4-7z"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><path d="M3 21l4.5-7.5L12 21z"/></svg>Elementos</button>
+<button data-rr="fundo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Fundo</button>
+<button data-rr="tamanho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg>Tamanho</button>
+</nav>
 <aside class="panel" id="panel">
 <section data-panel="nomes" style="order:1"><h2><span id="nomesTitle">Nomes</span></h2>
 <div id="envBox" hidden>
@@ -271,31 +302,7 @@ details.sec>summary{list-style:none;cursor:pointer;font-weight:700;font-size:16p
 <div class="themes" id="themes"></div>
 <h3>Frase do evento (opcional)</h3><input type="text" id="evt" placeholder="Visita da Delegação Italiana · 25/11/2026">
 <h3>Texto</h3><label class="tg">Nome em MAIÚSCULAS<input type="checkbox" id="caps"></label></section>
-<section data-panel="papel" style="order:7"><h2 id="papelTitle">Papel e tamanho</h2>
-<div id="paperTent">
-<div class="fld"><label for="paper">Tamanho da folha</label><select id="paper"></select></div>
-<h3>Como ficam na folha</h3><div class="lay" id="layCards"></div>
-<details class="adv" id="customSize"><summary>Medida personalizada</summary><h3>Tamanho</h3>
-<div class="seg" id="sizeMode"><button data-m="exact">Medida exata</button><button data-m="fill">Preencher a folha</button></div>
-<div id="exactBox"><div class="grid2" style="margin-top:10px"><div class="fld"><label for="pW">Largura da face (cm)</label><input type="number" id="pW" step="0.05" data-k="faceW"></div><div class="fld"><label for="pH">Altura da face (cm)</label><input type="number" id="pH" step="0.05" data-k="faceH"></div></div></div>
-<div id="fillBox" class="fld" style="margin-top:10px"><label for="perSheet">Quantos por folha</label><select id="perSheet"></select></div>
-<p class="hint" id="sizeInfo"></p></details>
-<details class="adv"><summary>Espaços e marcas de corte</summary><h3>Espaço entre eles e borda</h3>
-<div class="grid2"><div class="fld"><label for="pGX">Entre colunas (cm)</label><input type="number" id="pGX" step="0.05" data-k="gapX"></div><div class="fld"><label for="pGY">Entre linhas (cm)</label><input type="number" id="pGY" step="0.05" data-k="gapY"></div><div class="fld"><label for="pMin">Borda mínima (cm)</label><input type="number" id="pMin" step="0.05" data-k="minM"></div></div>
-<label class="tg" style="margin-top:6px">Marcas de corte e dobra<input type="checkbox" id="marks"></label></details>
-</div>
-<div id="paperLabel">
-<div class="fld"><label for="brand">Marca da folha</label><select id="brand"></select></div>
-<div class="fld" style="margin-top:10px"><label for="model">Modelo</label><select id="model"></select></div>
-<div class="labprev" id="labPrev"></div><p class="hint" id="modelInfo"></p>
-<div class="note" id="modelNote"></div>
-<details class="adv"><summary>Folha já usada ou impressora desalinhada</summary><h3>Folha já usada</h3>
-<div class="fld"><label for="skip">Começar na etiqueta nº</label><input type="number" id="skip" min="1" max="200"></div>
-<h3>Ajuste fino da impressora</h3>
-<div class="grid2"><div class="fld"><label for="offX">Para a direita (mm)</label><input type="number" id="offX" step="0.5"></div><div class="fld"><label for="offY">Para baixo (mm)</label><input type="number" id="offY" step="0.5"></div></div>
-<div class="row" style="margin-top:12px"><button class="btn" id="test">Baixar teste de alinhamento</button></div>
-<p class="hint">Imprima o teste em folha comum e compare com a folha de etiquetas contra a luz.</p></details>
-</div></section>
+
 <section data-panel="bandeiras" style="order:5"><details class="sec"><summary>Bandeiras <span>Brasil e país visitante nos cantos</span></summary>
 <label class="tg">Mostrar nos cantos de baixo<input type="checkbox" id="flagOn"></label>
 <div class="fld" style="margin-top:8px"><label for="flagCode">País visitante</label><select id="flagCode"></select></div>
@@ -340,25 +347,57 @@ details.sec>summary{list-style:none;cursor:pointer;font-weight:700;font-size:16p
 <p class="hint">Dados pessoais: o banco fica guardado só neste navegador e não vai para o site nem para o GitHub. Para usar em outro computador, importe a planilha nele. Em computador compartilhado, apague o banco ao terminar.</p>
 <button class="lnk" id="dbWipe" style="color:#b3261e;margin-top:8px">Apagar todo o banco</button>
 </section>
-<section data-panel="print" style="order:8"><h2>Imprimir</h2>
+
+</aside>
+<aside class="dlp" id="dlPanel" hidden><div class="dlh"><b>Baixar e imprimir</b><button class="x" id="dlClose" aria-label="Fechar">×</button></div>
+<p class="hint" style="margin:0 0 8px">Ao lado está a folha do jeito que vai sair na impressora.</p>
+<section data-panel="print"><h2>Baixar</h2>
 <div class="sum"><small>Pronto para imprimir</small><b id="sumTxt">—</b><small id="sumSub"></small></div>
 <button class="pbtn" id="pdf2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Baixar PDF</button>
 <button class="btn" id="prt2" style="width:100%;margin-top:8px" hidden>Imprimir direto</button>
 <label class="tg" style="margin-top:10px">Mostrar margens de segurança na tela<input type="checkbox" id="gChk"></label>
 <p class="hint">Na impressora, use papel do tamanho escolhido e escala 100% (Tamanho real). As guias não saem no papel.</p></section>
-<div class="pfoot" id="pfoot"><button class="btn back" id="prevStep">← Voltar</button><button class="btn nxt" id="nextStep"></button></div>
-</aside>
-<div class="home" id="home" hidden><div class="homein">
+<div id="dlPapel"><section data-panel="papel"><h2 id="papelTitle">Folha e tamanho</h2>
+<div id="paperTent">
+<div class="fld"><label for="paper">Tamanho da folha</label><select id="paper"></select></div>
+<h3>Como ficam na folha</h3><div class="lay" id="layCards"></div>
+<details class="adv" id="customSize"><summary>Medida personalizada</summary><h3>Tamanho</h3>
+<div class="seg" id="sizeMode"><button data-m="exact">Medida exata</button><button data-m="fill">Preencher a folha</button></div>
+<div id="exactBox"><div class="grid2" style="margin-top:10px"><div class="fld"><label for="pW">Largura da face (cm)</label><input type="number" id="pW" step="0.05" data-k="faceW"></div><div class="fld"><label for="pH">Altura da face (cm)</label><input type="number" id="pH" step="0.05" data-k="faceH"></div></div></div>
+<div id="fillBox" class="fld" style="margin-top:10px"><label for="perSheet">Quantos por folha</label><select id="perSheet"></select></div>
+<p class="hint" id="sizeInfo"></p></details>
+<details class="adv"><summary>Espaços e marcas de corte</summary><h3>Espaço entre eles e borda</h3>
+<div class="grid2"><div class="fld"><label for="pGX">Entre colunas (cm)</label><input type="number" id="pGX" step="0.05" data-k="gapX"></div><div class="fld"><label for="pGY">Entre linhas (cm)</label><input type="number" id="pGY" step="0.05" data-k="gapY"></div><div class="fld"><label for="pMin">Borda mínima (cm)</label><input type="number" id="pMin" step="0.05" data-k="minM"></div></div>
+<label class="tg" style="margin-top:6px">Marcas de corte e dobra<input type="checkbox" id="marks"></label></details>
+</div>
+<div id="paperLabel">
+<div class="fld"><label for="brand">Marca da folha</label><select id="brand"></select></div>
+<div class="fld" style="margin-top:10px"><label for="model">Modelo</label><select id="model"></select></div>
+<div class="labprev" id="labPrev"></div><p class="hint" id="modelInfo"></p>
+<div class="note" id="modelNote"></div>
+<details class="adv"><summary>Folha já usada ou impressora desalinhada</summary><h3>Folha já usada</h3>
+<div class="fld"><label for="skip">Começar na etiqueta nº</label><input type="number" id="skip" min="1" max="200"></div>
+<h3>Ajuste fino da impressora</h3>
+<div class="grid2"><div class="fld"><label for="offX">Para a direita (mm)</label><input type="number" id="offX" step="0.5"></div><div class="fld"><label for="offY">Para baixo (mm)</label><input type="number" id="offY" step="0.5"></div></div>
+<div class="row" style="margin-top:12px"><button class="btn" id="test">Baixar teste de alinhamento</button></div>
+<p class="hint">Imprima o teste em folha comum e compare com a folha de etiquetas contra a luz.</p></details>
+</div></section></div></aside>
+<div class="home" id="home" hidden><div class="homein" id="homeMain">
 <h1>O que você vai preparar?</h1><p>Escolha uma opção. Você pode trocar depois pelas abas lá em cima.</p>
 <div class="hcards">
 <button data-go="prismas"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40 24 8l18 32z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M15 40 24 24l9 16z" fill="#2f6bff"/></svg><b>Prismas de mesa</b><span>Cartão dobrado com o nome de cada autoridade</span></button>
 <button data-go="etiquetas"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="36" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 20h16M12 26h22M12 31h12" stroke="#2f6bff" stroke-width="2.4" stroke-linecap="round"/></svg><b>Etiquetas de envelope</b><span>Destinatário, esposa ou remetente, em folha adesiva</span></button>
 <button data-go="cardapio"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 40 24 6l14 34z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M18 26h12M17 31h14M16 36h16" stroke="#2f6bff" stroke-width="2.2" stroke-linecap="round"/></svg><b>Cardápio</b><span>Cardápio dobrado para a mesa, frente e verso</span></button>
-</div><p class="hsmall">Em 3 passos: <b>1</b> escreva os nomes, <b>2</b> escolha a aparência, <b>3</b> baixe o PDF e imprima.</p></div></div>
+</div><p class="hsmall">Você escolhe o tamanho, escreve os nomes, deixa do seu jeito e baixa o PDF.</p></div>
+<div class="homein" id="homeSize" hidden><h1 id="hsTitle">Qual o tamanho?</h1><p id="hsSub">Escolha como eles vão sair na folha. Dá para mudar depois em Tamanho.</p>
+<div class="hsbody" id="homeSizeBody"></div>
+<div class="hsrow"><button class="btn" id="hsBack">← Voltar</button><button class="pbtn" id="hsGo" style="width:auto;padding:13px 28px">Começar a criar →</button></div></div></div>
 <main class="ws">
 <div class="ctx" id="ctx"></div>
+<div class="vbar" id="vbar"><button class="ib nav" id="curPrev" aria-label="Anterior">‹</button><span id="vbInfo"></span><button class="ib nav" id="curNext" aria-label="Próximo">›</button><span class="seg" id="faceSeg" hidden><button data-face="front">Frente</button><button data-face="back">Verso</button></span><span style="flex:1"></span><div class="zoom"><button id="zOut" aria-label="Diminuir zoom">−</button><span id="zVal">100%</span><button id="zIn" aria-label="Aumentar zoom">+</button><button id="zFit">Ajustar</button><span style="width:1px;height:20px;background:var(--line)"></span><button id="gBtn" title="Mostrar o contorno de corte, a margem de segurança e o limite da impressora (não sai na impressão)">Margens</button></div><button class="btn sm" id="viewBtn"></button></div>
 <div class="canvasArea" id="area"><div id="pages"></div></div>
-<div class="zoom"><button id="zOut" aria-label="Diminuir zoom">−</button><span id="zVal">100%</span><button id="zIn" aria-label="Aumentar zoom">+</button><button id="zFit">Ajustar</button><span style="width:1px;height:20px;background:var(--line)"></span><button id="gBtn" title="Mostrar o contorno de corte, a margem de segurança e o limite da impressora (não sai na impressão)">Margens</button></div>
+
+<div class="strip" id="strip"></div>
 <div class="toast" id="toast" hidden></div>
 </main>
 </div>
@@ -832,7 +871,7 @@ const GEN={prismas:{label:"Prismas",one:"prisma",many:"prismas",tent:true,blocks
 const LABEL_BASE={pad:.2,frame:.08,postoPt:7,nomePt:14,evtPt:5.5,ruleW:1.2,gap1:.04,gap2:.04,gap3:.04,logoLH:.85,logoRH:1.25,flagW:2,flagH:1.3};
 function scaleLabel(p,f){for(const k in LABEL_BASE)p[k]=+(LABEL_BASE[k]*f).toFixed(3)}
 /* ---------- estado ---------- */
-const S={tab:"prismas",c:{theme:"gala",evt:"",caps:true,showL:true,showR:true,flag:{on:false,code:"it",swap:false,only:false},extra:[]},g:{},step:"papel",sheet:false,menu:{title:"Cardápio",front:MENU_F,titleB:"",back:"",per:false,copies:10},env:{type:"mil",mil:[],form:{trat:"Ao Senhor",forca:"Marinha",posto:"",comp:"",nome:"",cargo:"",end:"",qty:1,nameMode:"full",endMode:"func",ref:""},esp:{trat:"À Senhora",useTrat:false,nome:"",copies:1},espd:{trat:"À Senhora",useTrat:true,list:""},rem:"",copies:14,espL:[],espdL:[],remL:[],wForm:{esp:{trat:"À Senhora",useTrat:false,nome:"",qty:1},espd:{trat:"À Senhora",useTrat:true,nome:"",qty:1}},remForm:{text:"",qty:1}},zoom:1,panel:"nomes",scope:"all",sel:{b:null,item:null}};
+const S={tab:"prismas",c:{theme:"gala",evt:"",caps:true,showL:true,showR:true,flag:{on:false,code:"it",swap:false,only:false},extra:[]},g:{},panel:"nomes",view:"design",cur:0,face:"front",dl:false,sheet:false,menu:{title:"Cardápio",front:MENU_F,titleB:"",back:"",per:false,copies:10},env:{type:"mil",mil:[],form:{trat:"Ao Senhor",forca:"Marinha",posto:"",comp:"",nome:"",cargo:"",end:"",qty:1,nameMode:"full",endMode:"func",ref:""},esp:{trat:"À Senhora",useTrat:false,nome:"",copies:1},espd:{trat:"À Senhora",useTrat:true,list:""},rem:"",copies:14,espL:[],espdL:[],remL:[],wForm:{esp:{trat:"À Senhora",useTrat:false,nome:"",qty:1},espd:{trat:"À Senhora",useTrat:true,nome:"",qty:1}},remForm:{text:"",qty:1}},zoom:1,panel:"nomes",scope:"all",sel:{b:null,item:null}};
 const imgs={},ART={};let people=[];
 function freshGen(t){const p={...GEN[t].def};const g={p,ov:{},paper:"a4",mode:"exact",per:t==="cardapio"?2:6,marks:true,artMode:"stretch",artHide:false};if(t==="etiquetas"){const mi=MODELS.findIndex(m=>m.b==="Pimaco"&&m.g==="A4363");g.model=mi;g.skip=1;g.offX=0;g.offY=0;g.vis={mil:{L:true},esp:{},espd:{},rem:{L:true}};applyModel(g,mi)}return g}
 function applyModel(g,id){const m=MODELS[id];if(!m)return;g.model=id;if(m.b==="Personalizado")return;const[t,l,pv,ph,h,w]=GR[m.g];g.paper=m.pp;Object.assign(g.p,{faceW:w,faceH:h,gapX:+(ph-w).toFixed(3),gapY:+(pv-h).toFixed(3)});g.mL=l;g.mT=t;g.cols=GR[m.g][6];g.rows=GR[m.g][7];scaleLabel(g.p,Math.min(2.2,Math.max(.6,h/2.54)));g.ov={}}
@@ -955,6 +994,10 @@ function layout(){const g=G(),P=g.p,gd=GD(),{w:PW,h:PH}=paper(),W=P.faceW,FH=P.f
  else{if(g.mode==="fill"){const b=bestGrid(g.per,W,CH0,PW,PH,P.minM,P.gapX,P.gapY);cols=b.c;rows=b.r;k=b.k}else{const fitN=(a,sz,gp)=>Math.max(1,Math.floor((a+gp+1e-6)/(sz+gp)));cols=fitN(PW-2*P.minM,W,P.gapX);rows=fitN(PH-2*P.minM,CH0,P.gapY)}
   mL=(PW-(cols*W*k+(cols-1)*P.gapX))/2;mT=(PH-(rows*CH0*k+(rows-1)*P.gapY))/2}
  return{PW,PH,W,FH,k,CW:W*k,CH:CH0*k,FHk:FH*k,cols,rows,mL,mT,gx:P.gapX,gy:P.gapY,per:cols*rows}}
+function layoutDesign(){const P=G().p,m=.6,W=P.faceW,FH=P.faceH;return{PW:W+2*m,PH:FH+2*m,W,FH,k:1,CW:W,CH:FH,FHk:FH,cols:1,rows:1,mL:m,mT:m,gx:0,gy:0,per:1,design:true}}
+function designItems(){const seen=new Set(),o=[];for(const p of items()){const k=key(p);if(seen.has(k))continue;seen.add(k);o.push(p)}return o}
+function demoItem(){if(S.tab==="etiquetas"){const t=S.env.type;return t==="mil"?{k:"_demo",trat:"Ao Senhor",posto:"Vice-Almirante",nome:"Nome da autoridade",cargo:"Cargo da autoridade",end:"Endereço, cidade/UF, CEP"}:t==="rem"?{k:"_demo",text:"Remetente:\nNome do órgão\nEndereço, cidade/UF"}:{k:"_demo",nome:"Nome da esposa",trat:"À Senhora",useTrat:true}}return S.tab==="cardapio"?null:{k:"_demo",posto:"Vice-Almirante",nome:"Nome da autoridade",qty:1}}
+const itemName=p=>!p?(S.tab==="cardapio"?"Cardápio":""):p.nome||((p.text||"").split("\n").map(x=>x.trim()).find(x=>x&&!/:$/.test(x)))||"";
 function items(){if(S.tab==="etiquetas"){const E=S.env;let o=[];
  if(E.type==="mil")E.mil.forEach(r=>{for(let i=0;i<(r.qty||1);i++)o.push(r)});
  else if(E.type==="esp"||E.type==="espd")(E.type==="esp"?E.espL:E.espdL).forEach(r=>{for(let i=0;i<(r.qty||1);i++)o.push(r)});
@@ -966,9 +1009,9 @@ let HITS=[],LAY=null;
 function drawPage(cv,s,list,pi,L,ui,test){cv.width=Math.round(L.PW*s);cv.height=Math.round(L.PH*s);const ctx=cv.getContext("2d"),gd=GD(),c=v=>v*s,hits=[];ctx.fillStyle="#fff";ctx.fillRect(0,0,cv.width,cv.height);
  for(const{p,slot}of list){const x=L.mL+(slot%L.cols)*(L.CW+L.gx),y=L.mT+Math.floor(slot/L.cols)*(L.CH+L.gy),k=key(p),P=eff(k),info={pi,k,p,x,y,w:L.CW,h:L.CH,faces:[]};
   if(test){ctx.strokeStyle="#333";ctx.lineWidth=Math.max(1,c(.01));ctx.strokeRect(c(x),c(y),c(L.CW),c(L.CH));ctx.fillStyle="#333";ctx.font=`${c(Math.min(.4,L.CH*.3))}px system-ui`;ctx.textAlign="center";ctx.fillText(String(slot+1),c(x+L.CW/2),c(y+L.CH/2+.12));continue}
-  if(gd.tent){const fn=back=>ss=>S.tab==="cardapio"?faceMenu(ctx,ss,P,p,back):facePE(ctx,ss,P,p);info.faces.push({x,y,flip:true,B:drawFaceAt(ctx,s,x,y,L.W,L.FH,L.k,true,fn(true))});info.faces.push({x,y:y+L.FHk,flip:false,B:drawFaceAt(ctx,s,x,y+L.FHk,L.W,L.FH,L.k,false,fn(false))})}
-  else info.faces.push({x,y,flip:false,B:drawFaceAt(ctx,s,x,y,L.W,L.FH,1,false,ss=>envMode()?faceEnv(ctx,ss,P,p):facePE(ctx,ss,P,p))});
-  if(gd.tent&&G().marks){if(THEMES[S.c.theme].bg==="#fff"&&!ART[S.tab]){ctx.strokeStyle="#d5d8de";ctx.lineWidth=Math.max(1,c(.01));ctx.strokeRect(c(x),c(y),c(L.CW),c(L.CH))}marks(ctx,s,x,y,L)}
+  if(gd.tent&&!L.design){const fn=back=>ss=>S.tab==="cardapio"?faceMenu(ctx,ss,P,p,back):facePE(ctx,ss,P,p);info.faces.push({x,y,flip:true,B:drawFaceAt(ctx,s,x,y,L.W,L.FH,L.k,true,fn(true))});info.faces.push({x,y:y+L.FHk,flip:false,B:drawFaceAt(ctx,s,x,y+L.FHk,L.W,L.FH,L.k,false,fn(false))})}
+  else info.faces.push({x,y,flip:false,B:drawFaceAt(ctx,s,x,y,L.W,L.FH,1,false,ss=>S.tab==="cardapio"?faceMenu(ctx,ss,P,p,!!L.design&&S.face==="back"):envMode()?faceEnv(ctx,ss,P,p):facePE(ctx,ss,P,p))});
+  if(gd.tent&&G().marks&&!L.design){if(THEMES[S.c.theme].bg==="#fff"&&!ART[S.tab]){ctx.strokeStyle="#d5d8de";ctx.lineWidth=Math.max(1,c(.01));ctx.strokeRect(c(x),c(y),c(L.CW),c(L.CH))}marks(ctx,s,x,y,L)}
   hits.push(info)}
  if(ui)HITS[pi]=hits}
 function marks(ctx,s,x,y,L){const c=v=>v*s,o=.06,l=.16;ctx.strokeStyle="#666";ctx.lineWidth=Math.max(1,c(.012));ctx.beginPath();
@@ -977,14 +1020,23 @@ function marks(ctx,s,x,y,L){const c=v=>v*s,o=.06,l=.16;ctx.strokeStyle="#666";ct
 /* ---------- render e camada de seleção ---------- */
 const PG=[];let tmr,raf;
 function schedule(fast){if(fast){cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>render());return}clearTimeout(tmr);tmr=setTimeout(render,100)}
-function fitWidth(L){const a=$("area"),aw=a.clientWidth-56,ah=a.clientHeight-100;return Math.max(200,Math.min(aw,ah*L.PW/L.PH*1.9,900))}
-function render(){const L=LAY=layout(),pg=pagesOf(L),dpr=window.devicePixelRatio||1,w=Math.round(fitWidth(L)*S.zoom),s=w/L.PW*dpr,n=items().length,box=$("pages");
+function fitWidth(L){const a=$("area"),aw=a.clientWidth-56,ah=a.clientHeight-100;if(L.design)return Math.max(220,Math.min(aw,(a.clientHeight-70)*L.PW/L.PH,1000));return Math.max(200,Math.min(aw,ah*L.PW/L.PH*1.9,900))}
+function render(){const design=S.view!=="sheet",L=LAY=design?layoutDesign():layout();let pg=design?null:pagesOf(L);if(design){const di=designItems();if(S.cur>=di.length)S.cur=Math.max(0,di.length-1);pg=[[{p:di.length?di[S.cur]:demoItem(),slot:0}]]}const dpr=window.devicePixelRatio||1,w=Math.round(fitWidth(L)*S.zoom),s=w/L.PW*dpr,n=items().length,box=$("pages");
  $("pdf").disabled=!n;
- const blank=!pg.length;if(blank)pg.push(Array.from({length:L.per},(_,i)=>({p:null,slot:i})));
+ const blank=!design&&!pg.length;if(blank)pg.push(Array.from({length:L.per},(_,i)=>({p:null,slot:i})));
  while(PG.length<pg.length){const wrap=document.createElement("div");wrap.className="pw";const cv=document.createElement("canvas"),ov=document.createElement("div"),lb=document.createElement("div");ov.className="ov";lb.className="lb";cv.dataset.pi=PG.length;wrap.append(lb,cv,ov);cv.addEventListener("pointerdown",onDown);cv.addEventListener("pointermove",onHover);cv.addEventListener("pointerleave",()=>hov(null));PG.push({wrap,cv,ov,lb})}
  box.replaceChildren(...pg.map((_,i)=>PG[i].wrap));HITS=[];
- pg.forEach((list,i)=>{const P=PG[i];drawPage(P.cv,s,list,i,L,!blank,blank);P.cv.style.width=w+"px";P.cv.style.height=Math.round(w*L.PH/L.PW)+"px";P.lb.textContent=blank?"Folha de exemplo · adicione os nomes no passo 2":`Folha ${i+1} de ${pg.length} · ${n} ${n>1?GD().many:GD().one}`});
- $("zVal").textContent=Math.round(S.zoom*100)+"%";$("sumTxt").textContent=n?`${n} ${n>1?GD().many:GD().one} · ${pg.length} folha${pg.length>1?"s":""}`:"Nada para imprimir ainda";$("sumSub").textContent=`${paper().n} · ${L.cols} × ${L.rows} por folha`;$("pdf2").disabled=!n;overlay()}
+ pg.forEach((list,i)=>{const P=PG[i];drawPage(P.cv,s,list,i,L,!blank,blank);P.cv.style.width=w+"px";P.cv.style.height=Math.round(w*L.PH/L.PW)+"px";P.lb.textContent=design?"":blank?"Folha de exemplo · ainda sem nomes":`Folha ${i+1} de ${pg.length} · ${n} ${n>1?GD().many:GD().one}`});
+ $("zVal").textContent=Math.round(S.zoom*100)+"%";renderVbar();scheduleStrip();$("sumTxt").textContent=n?`${n} ${n>1?GD().many:GD().one} · ${pg.length} folha${pg.length>1?"s":""}`:"Nada para imprimir ainda";$("sumSub").textContent=`${paper().n} · ${L.cols} × ${L.rows} por folha`;$("pdf2").disabled=!n;overlay()}
+function renderVbar(){const design=S.view!=="sheet",di=designItems(),n=items().length,card=S.tab==="cardapio";
+ $("curPrev").hidden=$("curNext").hidden=!design||di.length<2;$("faceSeg").hidden=!design||!card;document.querySelectorAll("#faceSeg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.face===S.face));
+ if(design){const p=di[S.cur];$("vbInfo").innerHTML=di.length?(card&&!S.menu.per?`Editando o <b>cardápio</b>`:`Editando: <b>${esc(itemName(p))}</b> · ${S.cur+1} de ${di.length}`):`<b>Exemplo</b> · adicione os nomes em <b>${$("r1lbl").textContent}</b>`;$("viewBtn").textContent="Ver folha de impressão"}
+ else{$("vbInfo").innerHTML=`<b>Folha de impressão</b> · ${n} ${n===1?GD().one:GD().many}`;$("viewBtn").textContent=S.dl?"Fechar e voltar ao desenho":"Voltar ao desenho"}}
+let stripT;function scheduleStrip(){clearTimeout(stripT);stripT=setTimeout(renderStrip,220)}
+function renderStrip(){const el=$("strip");if(S.view==="sheet"||drag){el.hidden=S.view==="sheet";return}el.hidden=false;const di=designItems(),L=layoutDesign(),keep=LAY,th=118*Math.min(1,L.PH/L.PW<1?1:L.PW/L.PH);el.replaceChildren();
+ if(S.tab==="cardapio"&&!S.menu.per){el.hidden=true;return}
+ di.slice(0,120).forEach((p,i)=>{const b=document.createElement("button");b.className="th"+(i===S.cur?" on":"");b.dataset.i=i;const cv=document.createElement("canvas"),wpx=106,s=wpx*2/L.PW;drawPage(cv,s,[{p,slot:0}],0,L,false,false);cv.style.width=wpx+"px";cv.style.height=Math.round(wpx*L.PH/L.PW)+"px";const sp=document.createElement("span");sp.textContent=(i+1)+" · "+itemName(p);b.append(cv,sp);el.append(b)});
+ LAY=keep;const a=document.createElement("button");a.className="th add";a.textContent="+ Adicionar";el.append(a)}
 function pxPerCm(pi){const cv=PG[pi]&&PG[pi].cv;return cv?cv.clientWidth/LAY.PW:1}
 function boxPage(it,f,b){const k=LAY.k;return f.flip?{x:f.x+(LAY.W-b.x-b.w)*k,y:f.y+(LAY.FH-b.y-b.h)*k,w:b.w*k,h:b.h*k,rot:b.rot}:{x:f.x+b.x*k,y:f.y+b.y*k,w:b.w*k,h:b.h*k,rot:b.rot}}
 function findSel(){const{b,item}=S.sel;if(!b)return null;for(let pi=0;pi<HITS.length;pi++)for(const it of HITS[pi]||[]){if(item&&it.k!==item)continue;if(b==="card")return{pi,it,r:{x:it.x,y:it.y,w:it.w,h:it.h,rot:0}};const f=it.faces.find(f=>!f.flip),bx=f&&f.B.find(x=>x.b===b);if(bx)return{pi,it,f,bx,r:boxPage(it,f,bx)}}return null}
@@ -992,10 +1044,10 @@ const ROT_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 function place(el,r,pi){const k=pxPerCm(pi);el.style.left=r.x*k+"px";el.style.top=r.y*k+"px";el.style.width=r.w*k+"px";el.style.height=r.h*k+"px";el.style.transform=r.rot?`rotate(${r.rot}deg)`:""}
 const SAFE=.15,PMARG=.42;
 function drawGuides(){if(!S.guides)return;const L=LAY;HITS.forEach((hs,pi)=>{const ov=PG[pi].ov,k=pxPerCm(pi),add=(cls,x,y,w,h)=>{const d=document.createElement("div");d.className="gd "+cls;d.style.left=x*k+"px";d.style.top=y*k+"px";d.style.width=w*k+"px";d.style.height=h*k+"px";ov.append(d);return d};
- const pm=add("pm",PMARG,PMARG,L.PW-2*PMARG,L.PH-2*PMARG);pm.innerHTML="<span>limite da impressora</span>";
- for(const it of hs){add("",it.x,it.y,it.w,it.h);if(GD().tent){const f=document.createElement("div");f.className="gd fold";f.style.left=it.x*k+"px";f.style.top=(it.y+L.FHk)*k+"px";f.style.width=it.w*k+"px";ov.append(f)}
+ if(!L.design){const pm=add("pm",PMARG,PMARG,L.PW-2*PMARG,L.PH-2*PMARG);pm.innerHTML="<span>limite da impressora</span>"}
+ for(const it of hs){add("",it.x,it.y,it.w,it.h);if(GD().tent&&!L.design){const f=document.createElement("div");f.className="gd fold";f.style.left=it.x*k+"px";f.style.top=(it.y+L.FHk)*k+"px";f.style.width=it.w*k+"px";ov.append(f)}
   for(const f of it.faces){const sx=f.x+SAFE,sy=f.y+SAFE,sw=L.W*L.k-2*SAFE,sh=L.FHk-2*SAFE;add("safe",sx,sy,sw,sh);
-   for(const b of f.B){if(b.b==="flags"||b.b==="card")continue;const r=boxPage(it,f,b);if(r.x<sx-.01||r.y<sy-.01||r.x+r.w>sx+sw+.01||r.y+r.h>sy+sh+.01||r.x<PMARG||r.y<PMARG||r.x+r.w>L.PW-PMARG||r.y+r.h>L.PH-PMARG)add("warn",r.x,r.y,r.w,r.h)}}}})}
+   for(const b of f.B){if(b.b==="flags"||b.b==="card")continue;const r=boxPage(it,f,b);if(r.x<sx-.01||r.y<sy-.01||r.x+r.w>sx+sw+.01||r.y+r.h>sy+sh+.01||(!L.design&&(r.x<PMARG||r.y<PMARG||r.x+r.w>L.PW-PMARG||r.y+r.h>L.PH-PMARG)))add("warn",r.x,r.y,r.w,r.h)}}}})}
 function overlay(){PG.forEach(P=>P.ov.replaceChildren());drawGuides();const sel=findSel();if(!sel)return;
  if(S.sel.b!=="card"&&S.scope==="all")HITS.forEach((hs,pi)=>hs.forEach(it=>it.faces.forEach(f=>f.B.forEach(b=>{if(b.b!==S.sel.b||(it===sel.it&&f===sel.f))return;const d=document.createElement("div");d.className="box ghost";place(d,boxPage(it,f,b),pi);PG[pi].ov.append(d)}))));
  const blk=BL()[S.sel.b]||{},d=document.createElement("div");d.className="box selbox";place(d,sel.r,sel.pi);
@@ -1013,7 +1065,7 @@ function hitAt(pi,pt){const L=LAY;for(const it of HITS[pi]||[]){if(pt.x<it.x||pt
   return{pi,it,f,bx:null}}return{pi,it,f:null,bx:null}}return null}
 function onHover(e){if(drag)return;const pi=+e.currentTarget.dataset.pi,h=hitAt(pi,ptOf(e.currentTarget,e));e.currentTarget.style.cursor=h&&h.bx?(h.bx.b===S.sel.b?"move":"pointer"):"default";hov(h)}
 let drag=null;
-function select(b,item){if(b&&S.sheet&&isMob()){S.sheet=false;$("panel").classList.remove("open")}const ch=S.sel.b!==b||S.sel.item!==item;if(ch&&b&&b!=="card"&&item&&item!=="_")S.scope="one";if(ch&&(!item||item==="_"))S.scope="all";S.sel={b,item};if(ch){closePop();renderCtx()}overlay();pplMark()}
+function select(b,item){if(b&&S.sheet&&isMob()){S.sheet=false;$("panel").classList.remove("open")}const ch=S.sel.b!==b||S.sel.item!==item;if(ch&&b)S.scope=S.view==="sheet"&&item&&item!=="_"&&item!=="_demo"?"one":"all";if(S.view!=="sheet"&&item&&item!=="_demo"){const i=designItems().findIndex(p=>key(p)===item);if(i>=0&&i!==S.cur){S.cur=i;render()}}S.sel={b,item};if(ch){closePop();renderCtx()}overlay();pplMark()}
 let lastDown=null;
 function onDown(e){const cv=e.currentTarget,pi=+cv.dataset.pi,pt=ptOf(cv,e),h=hitAt(pi,pt);closePop();
  if(h&&h.bx&&h.bx.ed){const now=Date.now();if(lastDown&&now-lastDown.t<450&&lastDown.b===h.bx.b&&lastDown.k===h.it.k&&lastDown.pi===pi){lastDown=null;e.preventDefault();select(h.bx.b,h.it.k);openEditor(pi,boxPage(h.it,h.f,h.bx),h.bx.ed);return}lastDown={t:now,b:h.bx.b,k:h.it.k,pi}}else lastDown=null;
@@ -1052,7 +1104,7 @@ function openEditor(pi,r,ed){closeEditor();const P=PG[pi];if(!P)return;const k=p
 function onDbl(e){const cv=e.currentTarget,pi=+cv.dataset.pi,h=hitAt(pi,ptOf(cv,e));if(h&&h.bx&&h.bx.ed){select(h.bx.b,h.it.k);openEditor(pi,boxPage(h.it,h.f,h.bx),h.bx.ed)}}
 function renameKey(a,b){if(a===b)return;for(const t in S.g){const ov=S.g[t].ov;if(ov[a]){ov[b]=ov[a];delete ov[a]}}if(S.sel.item===a)S.sel.item=b}
 function setSel(sel,v){if(![...sel.options].some(o=>o.value===v)){const o=document.createElement("option");o.value=o.textContent=v;sel.append(o)}sel.value=v}
-function applyEdit(ed,v,live){const t=ed.k,one=live?v.replace(/\s*\n\s*/g," "):v.replace(/\s*\n\s*/g," ").trim();
+function applyEdit(ed,v,live){if(ed&&ed.p&&ed.p.k==="_demo"){toast("Primeiro adicione os nomes: toque em "+$("r1lbl").textContent+" no menu.");return}const t=ed.k,one=live?v.replace(/\s*\n\s*/g," "):v.replace(/\s*\n\s*/g," ").trim();
  if(t==="person"){const p=ed.p,old=key(p);p[ed.f]=one.trim();renameKey(old,key(p));$("list").value=people.map(q=>(q.posto?q.posto+"; ":"")+q.nome+(q.qty>1?" x"+q.qty:"")).join("\n");readList();renderPpl()}
  else if(t==="evt")S.c.evt=one;
  else if(t==="title"){if(ed.back)S.menu.titleB=one;else S.menu.title=one}
@@ -1067,7 +1119,7 @@ const IC={sp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 const stepper=(k,lbl)=>{const d=DEFS[k];return`<span class="step" title="${lbl||d.l}"><button data-st="${k}:-1" aria-label="Diminuir">−</button><input data-k="${k}" inputmode="decimal" aria-label="${lbl||d.l}"><span class="u">${d.u==="pt"?"":d.u}</span><button data-st="${k}:1" aria-label="Aumentar">+</button></span>`};
 const fontSel=k=>`<select data-fk="${k}" aria-label="Fonte" title="Fonte">${Object.entries(FONTS).map(([v,[n]])=>`<option value="${v}">${n}</option>`).join("")}</select>`;
 const colBtn=k=>`<button class="cb" data-pop="color:${k}" title="Cor" aria-label="Cor"><span class="sw" data-sw="${k}"></span></button>`;
-function renderCtx(){const el=$("ctx"),b=S.sel.b,gd=GD();if(!b){el.innerHTML=`<span class="hintc">Toque num nome ou texto na folha para mudar o que está escrito, o tamanho ou a cor.</span>`;return}
+function renderCtx(){const el=$("ctx"),b=S.sel.b,gd=GD();if(!b){el.innerHTML=`<span class="hintc">Toque num texto do desenho para mudar o que está escrito, o tamanho ou a cor. Arraste para mudar de lugar.</span>`;return}
  const blk=BL()[b]||{},parts=[];const it=S.sel.item&&items().find(p=>key(p)===S.sel.item);
  parts.push(`<span class="lbl">${b==="card"?(S.tab==="cardapio"?"Cardápio":S.tab==="etiquetas"?"Etiqueta":"Prisma"):blk.n}</span>`);
  {const sl=findSel();if(sl&&sl.bx&&sl.bx.ed)parts.push(`<span class="tl">Texto</span><input class="tin" id="ctxText" value="${esc(sl.bx.ed.v||"")}" aria-label="Texto" placeholder="Escreva aqui">${sl.bx.ed.k==="evt"||sl.bx.ed.k==="title"||sl.bx.ed.k==="menuLine"?`<span class="tl" title="Este texto é o mesmo em todos">(igual em todos)</span>`:""}`)}
@@ -1077,7 +1129,7 @@ function renderCtx(){const el=$("ctx"),b=S.sel.b,gd=GD();if(!b){el.innerHTML=`<s
   if(blk.align)parts.push(`<button class="cb" data-act="align" title="Alinhamento do texto">${curP()[blk.align]==="center"?"Centralizado":"À esquerda"}</button>`);
   if(blk.img)parts.push(`<button class="cb" data-act="img" title="Trocar imagem">${IC.img}</button><button class="cb" data-act="hide" title="Ocultar">${IC.eye}</button>`)}
  parts.push(`<button class="cb" data-pop="more" title="Posição, giro, transparência e espaçamento"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>Mais opções</button>`);
- parts.push(`<span style="flex:1"></span><span class="tl">Mudar em:</span><span class="scopeseg"><button data-sc2="one" aria-pressed="${S.scope==="one"&&!!it}" ${it?"":"disabled"}>Só neste</button><button data-sc2="all" aria-pressed="${S.scope!=="one"||!it}">Em todos</button></span>`);
+ parts.push(`<span style="flex:1"></span><span class="tl">Mudar em:</span><span class="scopeseg"><button data-sc2="all" aria-pressed="${S.scope!=="one"||!it}">Em todos</button><button data-sc2="one" aria-pressed="${S.scope==="one"&&!!it}" ${it?"":"disabled"}>Só em ${it?esc((itemName(it)||"este").split(" ")[0]):"este"}</button></span>`);
  el.innerHTML=parts.join("");const fl=$("ctxFlag");if(fl){fl.value=S.c.flag.code;fl.onchange=e=>{S.c.flag.code=e.target.value;$("flagCode").value=e.target.value;flagPv();save();render()}}syncCtx()}
 function alignSel(pos){const sl=findSel();if(!sl||!sl.bx)return;const blk=BL()[S.sel.b]||{},kx=blk.dx||S.sel.b+"DX",ky=blk.dy||S.sel.b+"DY",P=curP();if(!blk.dx&&!(kx in P))return;const W=LAY.W,H=LAY.FH,b=sl.bx,m=.3;snap();
  if(pos==="l")setp(kx,val(P,kx)+(m-b.x));if(pos==="c")setp(kx,val(P,kx)+(W/2-(b.x+b.w/2)));if(pos==="r")setp(kx,val(P,kx)+(W-m-(b.x+b.w)));
@@ -1139,22 +1191,28 @@ if(window.self===window.top){$("prt").hidden=false;$("prt2").hidden=false;$("prt
 /* ---------- painéis ---------- */
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 const isMob=()=>matchMedia("(max-width:820px)").matches;
-function showHome(on){$("home").hidden=!on;S.home=on}
-$("home").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;showHome(false);store.set("seenHome","1");S.step="papel";if(isMob())S.sheet=true;location.hash=b.dataset.go;setTab(b.dataset.go)});
+function showHome(on){$("home").hidden=!on;S.home=on;if(on){$("homeMain").hidden=false;$("homeSize").hidden=true}}
+$("home").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;store.set("seenHome","1");location.hash=b.dataset.go;setTab(b.dataset.go);$("homeMain").hidden=true;$("homeSize").hidden=false;$("hsTitle").textContent=b.dataset.go==="etiquetas"?"Qual folha de etiquetas você tem?":b.dataset.go==="cardapio"?"Qual o tamanho do cardápio?":"Qual o tamanho dos prismas?";$("hsSub").textContent=b.dataset.go==="etiquetas"?"A marca e o número estão escritos na caixa da folha (por exemplo Pimaco A4263).":"Escolha um dos desenhos. Dá para mudar depois em Tamanho.";mountPapel("home");syncPanels()});
 $("homeBtn").onclick=()=>showHome(true);$("homeBtn").onkeydown=e=>{if(e.key==="Enter")showHome(true)};
-$("steps").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;const st=b.dataset.s;if(isMob()){S.sheet=!(S.sheet&&S.step===st)}S.step=st;save();syncPanels();$("panel").scrollTop=0});
-$("dbBtn").onclick=()=>{S.prevStep=S.step==="config"?S.prevStep:S.step;S.step=S.step==="config"?(S.prevStep||"conteudo"):"config";S.sheet=true;syncPanels()};
-$("cfgBack").onclick=()=>{S.step=S.prevStep||"papel";syncPanels()};
-const NEXT={papel:["conteudo","Próximo"],conteudo:["visual","Próximo"],visual:["imprimir","Próximo"],imprimir:null},PREV={conteudo:"papel",visual:"conteudo",imprimir:"visual"};
-$("prevStep").onclick=()=>{const p=PREV[S.step];if(!p)return;S.step=p;save();syncPanels();$("panel").scrollTop=0};
-$("nextStep").onclick=()=>{const n=NEXT[S.step];if(!n)return;S.step=n[0];save();syncPanels();$("panel").scrollTop=0};
+$("dbBtn").onclick=()=>{if(S.panel!=="config")S.prevPanel=S.panel;S.panel=S.panel==="config"?(S.prevPanel||"nomes"):"config";S.sheet=true;syncPanels()};
+$("rail2").addEventListener("click",e=>{const b=e.target.closest("[data-rr]");if(!b)return;const r=b.dataset.rr;if(r==="tamanho"){openDl(true);return}if(isMob()){S.sheet=!(S.sheet&&S.panel===r);S.panel=r}else S.panel=S.panel===r?null:r;save();syncPanels();$("panel").scrollTop=0});
+function openDl(on){S.dl=on;$("dlPanel").hidden=!on;S.view=on?"sheet":"design";S.sel={b:null,item:null};closePop();renderCtx();syncPanels();render()}
+$("pdf").onclick=()=>openDl(true);$("dlClose").onclick=()=>openDl(false);
+$("viewBtn").onclick=()=>{if(S.dl){openDl(false);return}S.view=S.view==="sheet"?"design":"sheet";S.sel={b:null,item:null};renderCtx();render()};
+$("curPrev").onclick=()=>{S.cur=Math.max(0,S.cur-1);S.sel={b:null,item:null};renderCtx();render()};$("curNext").onclick=()=>{S.cur=Math.min(designItems().length-1,S.cur+1);S.sel={b:null,item:null};renderCtx();render()};
+$("faceSeg").addEventListener("click",e=>{const b=e.target.closest("[data-face]");if(!b)return;S.face=b.dataset.face;S.sel={b:null,item:null};renderCtx();render()});
+$("strip").addEventListener("click",e=>{const b=e.target.closest(".th");if(!b)return;if(b.classList.contains("add")){S.panel="nomes";S.sheet=true;syncPanels();return}S.cur=+b.dataset.i;S.sel={b:null,item:null};renderCtx();render()});
+function mountPapel(where){const sec=document.querySelector('section[data-panel="papel"]');(where==="home"?$("homeSizeBody"):$("dlPapel")).append(sec);sec.hidden=false}
+$("hsBack").onclick=()=>{mountPapel("dl");$("homeSize").hidden=true;$("homeMain").hidden=false};
+$("hsGo").onclick=()=>{mountPapel("dl");showHome(false);S.panel="nomes";if(isMob())S.sheet=true;save();syncPanels();render()};
+$("cfgBack").onclick=()=>{S.panel=S.prevPanel||"nomes";syncPanels()};
 $("pdf2").onclick=()=>makePDF(false);$("prt2").onclick=()=>$("prt").click();
 $("gChk").onchange=e=>{S.guides=e.target.checked;$("gBtn").style.color=S.guides?"var(--sel)":"";store.set("guides",S.guides?"1":"0");overlay()};
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>{S.panel=null;syncPanels()});
 function readList(){people=$("list").value.split("\n").map(parse).filter(Boolean)}
 function renderPpl(){$("ppl").innerHTML=people.map(p=>`<li data-k="${esc(key(p))}" class="${p.posto?"":"warn"}"><span><small>${esc(p.posto||"sem posto reconhecido")}</small><b>${esc(p.nome)}</b></span>${p.qty>1?`<span class="q">×${p.qty}</span>`:""}</li>`).join("");pplMark()}
 function pplMark(){document.querySelectorAll("#ppl li").forEach(li=>li.classList.toggle("on",li.dataset.k===S.sel.item))}
-$("ppl").addEventListener("click",e=>{const li=e.target.closest("li");if(!li)return;select(S.tab==="cardapio"?"pessoa":"nome",li.dataset.k);const s=findSel();if(s)PG[s.pi].wrap.scrollIntoView({block:"center",behavior:"smooth"})});
+$("ppl").addEventListener("click",e=>{const li=e.target.closest("li");if(!li)return;if(S.view!=="sheet"){const i=designItems().findIndex(p=>key(p)===li.dataset.k);if(i>=0){S.cur=i;render()}}select(S.tab==="cardapio"?"pessoa":"nome",li.dataset.k);const s=findSel();if(s)PG[s.pi].wrap.scrollIntoView({block:"center",behavior:"smooth"})});
 $("list").addEventListener("input",()=>{readList();renderPpl();save();schedule()});
 $("sample").onclick=()=>{$("list").value=SAMPLE;readList();renderPpl();save();render()};$("clear").onclick=()=>{$("list").value="";readList();renderPpl();save();render();$("list").focus()};
 function renderThemes(){const keep=S.c.theme,fl=S.c.flag.on,tab=S.tab,p=people[0]||{posto:"Vice-Almirante",nome:"Barroso"};S.c.flag.on=false;S.tab="prismas";const sv=ART.prismas;ART.prismas=null;
@@ -1298,10 +1356,12 @@ function miniSheet(L){let r="";const tent=GD().tent;for(let i=0;i<L.per;i++){con
 function renderLay(){const g=G(),gd=GD(),keep=[g.mode,g.per],opts=[["exact",0]].concat((S.tab==="cardapio"?[1,4]:[2,4]).map(n=>["fill",n]));
  $("layCards").innerHTML=opts.map(([m,n])=>{g.mode=m;if(n)g.per=n;const L=layout(),on=keep[0]===m&&(m==="exact"||keep[1]===n);return`<button data-lay="${m}:${n}" aria-pressed="${on}">${miniSheet(L)}<b>${m==="exact"?"Tamanho padrão":n+" por folha"}</b><small>${m==="exact"?L.per+" por folha · ":""}${br(L.W*L.k,1)} × ${br(L.FH*L.k,1)} cm${m==="exact"?"":" cada"}</small></button>`}).join("");g.mode=keep[0];g.per=keep[1]}
 $("layCards").addEventListener("click",e=>{const b=e.target.closest("[data-lay]");if(!b)return;const[m,n]=b.dataset.lay.split(":");snap();G().mode=m;if(+n)G().per=+n;save();syncPanels();render()});
-function syncPanels(){const t=S.tab,g=G(),P=g.p;const STEP={nomes:"conteudo",menu:"conteudo",estilo:"visual",emblemas:"visual",bandeiras:"visual",moldura:"visual",papel:"papel",print:"imprimir",config:"config"};if(!["papel","conteudo","visual","imprimir","config"].includes(S.step))S.step="papel";document.querySelectorAll("#steps [data-s]").forEach(b=>b.setAttribute("aria-current",b.dataset.s===S.step));$("panel").classList.toggle("open",!!S.sheet);const nx=NEXT[S.step],LBL={conteudo:t==="cardapio"?"Pratos":t==="etiquetas"?"Etiquetas":"Nomes",visual:"Aparência",imprimir:"Imprimir"};$("pfoot").hidden=S.step==="config";$("nextStep").hidden=!nx;if(nx)$("nextStep").textContent=`Próximo: ${LBL[nx[0]]} →`;$("prevStep").hidden=!PREV[S.step];$("gChk").checked=!!S.guides;$("s1lbl").textContent=t==="cardapio"?"Pratos":t==="etiquetas"?"Etiquetas":"Nomes";
- const INTRO={papel:t==="etiquetas"?"Comece pela folha de etiquetas que você tem. A marca e o número estão escritos na caixa (por exemplo Pimaco A4263).":t==="cardapio"?"Comece escolhendo o tamanho do papel e quantos cardápios cabem em cada folha. Ao lado você vê como a folha fica.":"Comece escolhendo o tamanho do papel e quantos prismas cabem em cada folha. Ao lado você vê como a folha fica.",conteudo:t==="prismas"?"Escreva ou cole os nomes, um em cada linha. Pode abreviar o posto: “VA Barroso” vira Vice-Almirante Barroso.":t==="etiquetas"?"Escolha o tipo de etiqueta, preencha os dados e clique em Adicionar. Repita para cada pessoa.":"Escreva os pratos, um em cada linha. Use # no começo da linha para um título, como “# Sobremesa”.",visual:"Escolha um modelo. Depois, se quiser, toque em qualquer texto na folha para mudar só ele.",imprimir:"Pronto! Confira a folha ao lado e clique em Baixar PDF. Na hora de imprimir, escolha tamanho real (100%).",config:"Cadastre as autoridades para que os dados se preencham sozinhos nas etiquetas."};$("intro").textContent=INTRO[S.step]||"";
- document.querySelectorAll("[data-panel]").forEach(s=>{const p=s.dataset.panel;let v=STEP[p]===S.step;if(p==="menu"&&t!=="cardapio")v=false;if(p==="nomes"&&t==="cardapio"&&!M.per)v=false;s.hidden=!v});
- $("mCopiesBox").hidden=M.per;const et=t==="etiquetas",ty=S.env.type;$("envBox").hidden=!et;$("nameBox").hidden=et;$("secMil").hidden=ty!=="mil";$("secEsp").hidden=ty!=="esp";$("secEspd").hidden=ty!=="espd";$("secRem").hidden=ty!=="rem";$("envType").value=ty;if(et){renderVis();renderMil()}$("nomesTitle").textContent=et?"Etiquetas":t==="cardapio"?"Autoridades":"Nomes";if(S.step==="config")renderDB();$("paperTent").hidden=t==="etiquetas";$("paperLabel").hidden=t!=="etiquetas";
+function syncPanels(){const t=S.tab,g=G(),P=g.p;const PM={nomes:["nomes","menu"],modelos:["estilo"],elementos:["emblemas","bandeiras"],fundo:["moldura"],config:["config"]};if(S.panel!==null&&!PM[S.panel])S.panel="nomes";
+ document.querySelectorAll("#rail2 [data-rr]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.rr===S.panel||(b.dataset.rr==="tamanho"&&!!S.dl)));$("r1lbl").textContent=t==="cardapio"?"Pratos":t==="etiquetas"?"Etiquetas":"Nomes";
+ $("panel").classList.toggle("open",!!S.sheet);$("panel").classList.toggle("closed",!S.panel);$("gChk").checked=!!S.guides;
+ const INTRO={nomes:t==="prismas"?"Escreva ou cole os nomes, um em cada linha. Cada nome vira um prisma (veja as miniaturas embaixo). Pode abreviar: “VA Barroso” vira Vice-Almirante Barroso.":t==="etiquetas"?"Escolha o tipo, preencha e clique em Adicionar. Cada pessoa vira uma etiqueta (veja as miniaturas embaixo).":"Escreva os pratos, um em cada linha. Use # no começo para um título, como “# Sobremesa”.",modelos:"Toque num modelo para aplicar em todos. Depois toque em qualquer texto do desenho para mudar.",elementos:"Ligue ou desligue os emblemas e as bandeiras. No desenho, arraste para mudar de lugar.",fundo:"Use uma arte sua como fundo ou moldura.",config:"Cadastre as autoridades para que os dados se preencham sozinhos nas etiquetas."};$("intro").textContent=INTRO[S.panel]||"";
+ document.querySelectorAll("#panel [data-panel]").forEach(s=>{const p=s.dataset.panel;let v=(PM[S.panel]||[]).includes(p);if(p==="menu"&&t!=="cardapio")v=false;if(p==="nomes"&&t==="cardapio"&&!M.per)v=false;s.hidden=!v});
+ $("mCopiesBox").hidden=M.per;const et=t==="etiquetas",ty=S.env.type;$("envBox").hidden=!et;$("nameBox").hidden=et;$("secMil").hidden=ty!=="mil";$("secEsp").hidden=ty!=="esp";$("secEspd").hidden=ty!=="espd";$("secRem").hidden=ty!=="rem";$("envType").value=ty;if(et){renderVis();renderMil()}$("nomesTitle").textContent=et?"Etiquetas":t==="cardapio"?"Autoridades":"Nomes";if(S.panel==="config")renderDB();$("paperTent").hidden=t==="etiquetas";$("paperLabel").hidden=t!=="etiquetas";
  if(t==="etiquetas"){const m=MODELS[g.model]||MODELS[0];$("brand").value=m.b;fillModels(m.b);$("model").value=m.id;const L=layout();$("modelInfo").textContent=`${br(P.faceW*10,1)} × ${br(P.faceH*10,1)} mm · ${L.cols} × ${L.rows} = ${L.per} por folha · papel ${PAPERS[g.paper].n}`;
   $("modelNote").textContent=m.b==="Personalizado"?"Ajuste largura e altura clicando na etiqueta (quadro inteiro) ou mude o modelo.":m.est?"Margens estimadas (grade centralizada): confira com o teste de alinhamento.":m.b==="Colacril"||m.b==="Maxprint"?"Mesma grade da referência Pimaco equivalente. Confira com o teste de alinhamento na primeira vez.":m.b==="Avery"||m.b==="Folha comum"?"Grade padrão do modelo. Confira com o teste de alinhamento.":"Medidas e margens da tabela de referências do fabricante. Confira com o teste na primeira vez.";
   $("skip").value=g.skip;$("offX").value=g.offX;$("offY").value=g.offY;$("labPrev").innerHTML=miniSheet(L)}
@@ -1313,7 +1373,7 @@ function syncPanels(){const t=S.tab,g=G(),P=g.p;const STEP={nomes:"conteudo",men
  $("artSize").textContent=`Proporção ideal: ${br(P.faceW)} × ${br(P.faceH)} cm (ex.: ${Math.round(P.faceW/2.54*300)} × ${Math.round(P.faceH/2.54*300)} px).`;
  const fa=document.querySelector("#panel section:not([hidden]) textarea, #panel section:not([hidden]) input");undoBtns()}
 /* ---------- abas, zoom, salvar ---------- */
-function save(){store.set("list",$("list").value);store.set("state",JSON.stringify({c:S.c,g:S.g,menu:S.menu,env:S.env,step:S.step}))}
+function save(){store.set("list",$("list").value);store.set("state",JSON.stringify({c:S.c,g:S.g,menu:S.menu,env:S.env,panel:S.panel}))}
 function setTab(t){if(!GEN[t])t="prismas";S.tab=t;S.scope="all";S.sel={b:null,item:null};document.querySelectorAll(".tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.tab===t?"page":"false"));closePop();syncPanels();renderCtx();render()}
 addEventListener("hashchange",()=>setTab(location.hash.slice(1)));
 const Z=[.5,.75,1,1.25,1.5,2,2.5,3];$("zIn").onclick=()=>{S.zoom=Z.find(z=>z>S.zoom+.01)||3;render()};$("zOut").onclick=()=>{S.zoom=[...Z].reverse().find(z=>z<S.zoom-.01)||.5;render()};$("zFit").onclick=()=>{S.zoom=1;render()};
@@ -1326,7 +1386,7 @@ new ResizeObserver(()=>schedule()).observe($("area"));
  try{const o=JSON.parse(store.get("state")||"null");if(o){Object.assign(S.c,o.c||{});S.c.flag={on:false,code:"it",swap:false,only:false,...(o.c&&o.c.flag)};S.c.extra=Array.isArray(o.c&&o.c.extra)?o.c.extra:[];for(const t in GEN)if(o.g&&o.g[t])S.g[t]={...S.g[t],...o.g[t],p:{...GEN[t].def,...o.g[t].p}};Object.assign(S.menu,o.menu||{});{const d=S.env,e=o.env||{};S.env={...d,...e,form:{...d.form,...(e.form||{})},esp:{...d.esp,...(e.esp||{})},espd:{...d.espd,...(e.espd||{})},mil:Array.isArray(e.mil)?e.mil:[],wForm:{esp:{...d.wForm.esp,...((e.wForm||{}).esp||{})},espd:{...d.wForm.espd,...((e.wForm||{}).espd||{})}},remForm:{...d.remForm,...(e.remForm||{})}};const E2=S.env,uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   if(!Array.isArray(e.espL)){E2.espL=[];if(E2.esp.nome&&E2.esp.nome.trim())E2.espL.push({k:"w"+uid(),nome:E2.esp.nome.trim(),trat:E2.esp.trat,useTrat:!!E2.esp.useTrat,qty:E2.esp.copies||1})}
   if(!Array.isArray(e.espdL)){E2.espdL=[];(E2.espd.list||"").split("\n").forEach(l=>{let t=l.trim(),q=1,m;if(!t)return;if(m=t.match(/\s+x\s*(\d{1,2})$/i)){q=+m[1];t=t.slice(0,m.index).trim()}E2.espdL.push({k:"w"+uid(),nome:t,trat:E2.espd.trat,useTrat:E2.espd.useTrat!==false,qty:q})})}
-  if(!Array.isArray(e.remL)){E2.remL=[];if(E2.rem&&E2.rem.trim())E2.remL.push({k:"r"+uid(),text:E2.rem,qty:E2.copies||1})}if(!["mil","esp","espd","rem"].includes(S.env.type))S.env.type="mil";const ge=S.g.etiquetas;if(!ge.vis)ge.vis={mil:{L:true},esp:{},espd:{},rem:{L:true}}}if(o.step)S.step=o.step}}catch(e){}
+  if(!Array.isArray(e.remL)){E2.remL=[];if(E2.rem&&E2.rem.trim())E2.remL.push({k:"r"+uid(),text:E2.rem,qty:E2.copies||1})}if(!["mil","esp","espd","rem"].includes(S.env.type))S.env.type="mil";const ge=S.g.etiquetas;if(!ge.vis)ge.vis={mil:{L:true},esp:{},espd:{},rem:{L:true}}}if("panel"in o)S.panel=o.panel}}catch(e){}
  if(!THEMES[S.c.theme])S.c.theme="gala";
  $("evt").value=S.c.evt||"";$("caps").checked=S.c.caps;$("showL").checked=S.c.showL;$("showR").checked=S.c.showR;
  $("flagOn").checked=S.c.flag.on;$("flagCode").value=S.c.flag.code;$("flagSwap").checked=S.c.flag.swap;$("flagBr").checked=S.c.flag.only;flagPv();
