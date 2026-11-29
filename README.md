@@ -1,4 +1,4 @@
-# Prismas, Etiquetas e Cardápio
+# Cerimonial — prismas, etiquetas e cardápios
 
 Gerador de prismas de mesa, etiquetas adesivas e cardápios em triângulo para visitas e delegações.
 
