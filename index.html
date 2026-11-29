@@ -173,6 +173,13 @@ details.sec>summary{list-style:none;cursor:pointer;font-weight:700;font-size:16p
 .hcards button:hover{border-color:var(--acc);transform:translateY(-2px)}.hcards svg{width:56px;height:56px}.hcards b{font-size:18px}.hcards span{color:var(--mute);font-size:14px;line-height:1.4}
 .hsmall{color:var(--mute);margin-top:26px;font-size:14px}.hsmall b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--acc);color:#fff;font-size:11px}
 #homeBtn{cursor:pointer}
+#steps button{font-size:12.5px;padding:8px 2px;flex-direction:column;gap:3px;min-height:52px}#steps button b{width:22px;height:22px;font-size:12px}
+.pfoot{display:flex;gap:8px}.pfoot .btn{min-height:50px;font-size:16px}.pfoot .back{flex:0 0 auto;width:auto;padding:0 16px;color:var(--mute)}.pfoot .nxt{flex:1;background:var(--acc);color:#fff;border-color:var(--acc)}
+.lay{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lay button{border:2px solid var(--line);background:var(--chrome);border-radius:12px;padding:10px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink);text-align:center}
+.lay button[aria-pressed=true]{border-color:var(--acc);background:var(--accbg)}
+.lay svg{width:64px;height:90px}.lay b{font-size:14px}.lay small{font-size:12px;color:var(--mute);line-height:1.3}
+.labprev{display:flex;justify-content:center;margin:12px 0 4px}.labprev svg{width:110px;height:155px}
 .tin{width:min(260px,40vw);height:36px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font-size:14px;background:var(--chrome);color:var(--ink)}.tin:focus{outline:2px solid var(--sel);outline-offset:-1px}
 .scopeseg{display:flex;background:var(--hov);border-radius:9px;padding:3px;gap:2px;flex:none}.scopeseg button{border:0;background:none;border-radius:7px;padding:6px 10px;font-weight:600;font-size:13px;color:var(--mute);cursor:pointer;white-space:nowrap}.scopeseg button[aria-pressed=true]{background:var(--chrome);color:var(--ink);box-shadow:0 1px 2px #0002}
 .ctx .tl{font-size:12px;color:var(--mute);margin-right:2px}
@@ -195,7 +202,7 @@ details.sec>summary{list-style:none;cursor:pointer;font-weight:700;font-size:16p
 <button class="dl" id="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Baixar PDF</span></button>
 </header>
 <div class="app">
-<nav id="steps" aria-label="Passos"><button data-s="conteudo"><b>1</b><span id="s1lbl">Nomes</span></button><button data-s="visual"><b>2</b>Aparência</button><button data-s="imprimir"><b>3</b>Imprimir</button></nav>
+<nav id="steps" aria-label="Passos"><button data-s="papel"><b>1</b>Papel</button><button data-s="conteudo"><b>2</b><span id="s1lbl">Nomes</span></button><button data-s="visual"><b>3</b>Aparência</button><button data-s="imprimir"><b>4</b>Imprimir</button></nav>
 <aside class="panel" id="panel">
 <section data-panel="nomes" style="order:1"><h2><span id="nomesTitle">Nomes</span></h2>
 <div id="envBox" hidden>
@@ -264,22 +271,23 @@ details.sec>summary{list-style:none;cursor:pointer;font-weight:700;font-size:16p
 <div class="themes" id="themes"></div>
 <h3>Frase do evento (opcional)</h3><input type="text" id="evt" placeholder="Visita da Delegação Italiana · 25/11/2026">
 <h3>Texto</h3><label class="tg">Nome em MAIÚSCULAS<input type="checkbox" id="caps"></label></section>
-<section data-panel="papel" style="order:7"><h2>Papel</h2>
+<section data-panel="papel" style="order:7"><h2 id="papelTitle">Papel e tamanho</h2>
 <div id="paperTent">
-<div class="fld"><label for="paper">Folha</label><select id="paper"></select></div>
-<h3>Tamanho</h3>
+<div class="fld"><label for="paper">Tamanho da folha</label><select id="paper"></select></div>
+<h3>Como ficam na folha</h3><div class="lay" id="layCards"></div>
+<details class="adv" id="customSize"><summary>Medida personalizada</summary><h3>Tamanho</h3>
 <div class="seg" id="sizeMode"><button data-m="exact">Medida exata</button><button data-m="fill">Preencher a folha</button></div>
 <div id="exactBox"><div class="grid2" style="margin-top:10px"><div class="fld"><label for="pW">Largura da face (cm)</label><input type="number" id="pW" step="0.05" data-k="faceW"></div><div class="fld"><label for="pH">Altura da face (cm)</label><input type="number" id="pH" step="0.05" data-k="faceH"></div></div></div>
 <div id="fillBox" class="fld" style="margin-top:10px"><label for="perSheet">Quantos por folha</label><select id="perSheet"></select></div>
-<p class="hint" id="sizeInfo"></p>
-<details class="adv"><summary>Opções avançadas</summary><h3>Espaço entre eles e borda</h3>
+<p class="hint" id="sizeInfo"></p></details>
+<details class="adv"><summary>Espaços e marcas de corte</summary><h3>Espaço entre eles e borda</h3>
 <div class="grid2"><div class="fld"><label for="pGX">Entre colunas (cm)</label><input type="number" id="pGX" step="0.05" data-k="gapX"></div><div class="fld"><label for="pGY">Entre linhas (cm)</label><input type="number" id="pGY" step="0.05" data-k="gapY"></div><div class="fld"><label for="pMin">Borda mínima (cm)</label><input type="number" id="pMin" step="0.05" data-k="minM"></div></div>
 <label class="tg" style="margin-top:6px">Marcas de corte e dobra<input type="checkbox" id="marks"></label></details>
 </div>
 <div id="paperLabel">
 <div class="fld"><label for="brand">Marca da folha</label><select id="brand"></select></div>
 <div class="fld" style="margin-top:10px"><label for="model">Modelo</label><select id="model"></select></div>
-<p class="hint" id="modelInfo"></p>
+<div class="labprev" id="labPrev"></div><p class="hint" id="modelInfo"></p>
 <div class="note" id="modelNote"></div>
 <details class="adv"><summary>Folha já usada ou impressora desalinhada</summary><h3>Folha já usada</h3>
 <div class="fld"><label for="skip">Começar na etiqueta nº</label><input type="number" id="skip" min="1" max="200"></div>
@@ -338,7 +346,7 @@ details.sec>summary{list-style:none;cursor:pointer;font-weight:700;font-size:16p
 <button class="btn" id="prt2" style="width:100%;margin-top:8px" hidden>Imprimir direto</button>
 <label class="tg" style="margin-top:10px">Mostrar margens de segurança na tela<input type="checkbox" id="gChk"></label>
 <p class="hint">Na impressora, use papel do tamanho escolhido e escala 100% (Tamanho real). As guias não saem no papel.</p></section>
-<div class="pfoot" id="pfoot"><button class="btn" id="nextStep"></button></div>
+<div class="pfoot" id="pfoot"><button class="btn back" id="prevStep">← Voltar</button><button class="btn nxt" id="nextStep"></button></div>
 </aside>
 <div class="home" id="home" hidden><div class="homein">
 <h1>O que você vai preparar?</h1><p>Escolha uma opção. Você pode trocar depois pelas abas lá em cima.</p>
@@ -824,7 +832,7 @@ const GEN={prismas:{label:"Prismas",one:"prisma",many:"prismas",tent:true,blocks
 const LABEL_BASE={pad:.2,frame:.08,postoPt:7,nomePt:14,evtPt:5.5,ruleW:1.2,gap1:.04,gap2:.04,gap3:.04,logoLH:.85,logoRH:1.25,flagW:2,flagH:1.3};
 function scaleLabel(p,f){for(const k in LABEL_BASE)p[k]=+(LABEL_BASE[k]*f).toFixed(3)}
 /* ---------- estado ---------- */
-const S={tab:"prismas",c:{theme:"gala",evt:"",caps:true,showL:true,showR:true,flag:{on:false,code:"it",swap:false,only:false},extra:[]},g:{},step:"conteudo",sheet:false,menu:{title:"Cardápio",front:MENU_F,titleB:"",back:"",per:false,copies:10},env:{type:"mil",mil:[],form:{trat:"Ao Senhor",forca:"Marinha",posto:"",comp:"",nome:"",cargo:"",end:"",qty:1,nameMode:"full",endMode:"func",ref:""},esp:{trat:"À Senhora",useTrat:false,nome:"",copies:1},espd:{trat:"À Senhora",useTrat:true,list:""},rem:"",copies:14,espL:[],espdL:[],remL:[],wForm:{esp:{trat:"À Senhora",useTrat:false,nome:"",qty:1},espd:{trat:"À Senhora",useTrat:true,nome:"",qty:1}},remForm:{text:"",qty:1}},zoom:1,panel:"nomes",scope:"all",sel:{b:null,item:null}};
+const S={tab:"prismas",c:{theme:"gala",evt:"",caps:true,showL:true,showR:true,flag:{on:false,code:"it",swap:false,only:false},extra:[]},g:{},step:"papel",sheet:false,menu:{title:"Cardápio",front:MENU_F,titleB:"",back:"",per:false,copies:10},env:{type:"mil",mil:[],form:{trat:"Ao Senhor",forca:"Marinha",posto:"",comp:"",nome:"",cargo:"",end:"",qty:1,nameMode:"full",endMode:"func",ref:""},esp:{trat:"À Senhora",useTrat:false,nome:"",copies:1},espd:{trat:"À Senhora",useTrat:true,list:""},rem:"",copies:14,espL:[],espdL:[],remL:[],wForm:{esp:{trat:"À Senhora",useTrat:false,nome:"",qty:1},espd:{trat:"À Senhora",useTrat:true,nome:"",qty:1}},remForm:{text:"",qty:1}},zoom:1,panel:"nomes",scope:"all",sel:{b:null,item:null}};
 const imgs={},ART={};let people=[];
 function freshGen(t){const p={...GEN[t].def};const g={p,ov:{},paper:"a4",mode:"exact",per:t==="cardapio"?2:6,marks:true,artMode:"stretch",artHide:false};if(t==="etiquetas"){const mi=MODELS.findIndex(m=>m.b==="Pimaco"&&m.g==="A4363");g.model=mi;g.skip=1;g.offX=0;g.offY=0;g.vis={mil:{L:true},esp:{},espd:{},rem:{L:true}};applyModel(g,mi)}return g}
 function applyModel(g,id){const m=MODELS[id];if(!m)return;g.model=id;if(m.b==="Personalizado")return;const[t,l,pv,ph,h,w]=GR[m.g];g.paper=m.pp;Object.assign(g.p,{faceW:w,faceH:h,gapX:+(ph-w).toFixed(3),gapY:+(pv-h).toFixed(3)});g.mL=l;g.mT=t;g.cols=GR[m.g][6];g.rows=GR[m.g][7];scaleLabel(g.p,Math.min(2.2,Math.max(.6,h/2.54)));g.ov={}}
@@ -972,9 +980,10 @@ function schedule(fast){if(fast){cancelAnimationFrame(raf);raf=requestAnimationF
 function fitWidth(L){const a=$("area"),aw=a.clientWidth-56,ah=a.clientHeight-100;return Math.max(200,Math.min(aw,ah*L.PW/L.PH*1.9,900))}
 function render(){const L=LAY=layout(),pg=pagesOf(L),dpr=window.devicePixelRatio||1,w=Math.round(fitWidth(L)*S.zoom),s=w/L.PW*dpr,n=items().length,box=$("pages");
  $("pdf").disabled=!n;
+ const blank=!pg.length;if(blank)pg.push(Array.from({length:L.per},(_,i)=>({p:null,slot:i})));
  while(PG.length<pg.length){const wrap=document.createElement("div");wrap.className="pw";const cv=document.createElement("canvas"),ov=document.createElement("div"),lb=document.createElement("div");ov.className="ov";lb.className="lb";cv.dataset.pi=PG.length;wrap.append(lb,cv,ov);cv.addEventListener("pointerdown",onDown);cv.addEventListener("pointermove",onHover);cv.addEventListener("pointerleave",()=>hov(null));PG.push({wrap,cv,ov,lb})}
- box.replaceChildren(...(pg.length?pg.map((_,i)=>PG[i].wrap):[Object.assign(document.createElement("p"),{className:"empty",innerHTML:"<b>Comece pelo passo 1 · Conteúdo</b>Cole os nomes ou adicione as etiquetas: a folha aparece aqui."})]));HITS=[];
- pg.forEach((list,i)=>{const P=PG[i];drawPage(P.cv,s,list,i,L,true);P.cv.style.width=w+"px";P.cv.style.height=Math.round(w*L.PH/L.PW)+"px";P.lb.textContent=`Folha ${i+1} de ${pg.length} · ${n} ${n>1?GD().many:GD().one}`});
+ box.replaceChildren(...pg.map((_,i)=>PG[i].wrap));HITS=[];
+ pg.forEach((list,i)=>{const P=PG[i];drawPage(P.cv,s,list,i,L,!blank,blank);P.cv.style.width=w+"px";P.cv.style.height=Math.round(w*L.PH/L.PW)+"px";P.lb.textContent=blank?"Folha de exemplo · adicione os nomes no passo 2":`Folha ${i+1} de ${pg.length} · ${n} ${n>1?GD().many:GD().one}`});
  $("zVal").textContent=Math.round(S.zoom*100)+"%";$("sumTxt").textContent=n?`${n} ${n>1?GD().many:GD().one} · ${pg.length} folha${pg.length>1?"s":""}`:"Nada para imprimir ainda";$("sumSub").textContent=`${paper().n} · ${L.cols} × ${L.rows} por folha`;$("pdf2").disabled=!n;overlay()}
 function pxPerCm(pi){const cv=PG[pi]&&PG[pi].cv;return cv?cv.clientWidth/LAY.PW:1}
 function boxPage(it,f,b){const k=LAY.k;return f.flip?{x:f.x+(LAY.W-b.x-b.w)*k,y:f.y+(LAY.FH-b.y-b.h)*k,w:b.w*k,h:b.h*k,rot:b.rot}:{x:f.x+b.x*k,y:f.y+b.y*k,w:b.w*k,h:b.h*k,rot:b.rot}}
@@ -1131,12 +1140,13 @@ if(window.self===window.top){$("prt").hidden=false;$("prt2").hidden=false;$("prt
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 const isMob=()=>matchMedia("(max-width:820px)").matches;
 function showHome(on){$("home").hidden=!on;S.home=on}
-$("home").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;showHome(false);store.set("seenHome","1");S.step="conteudo";if(isMob())S.sheet=true;location.hash=b.dataset.go;setTab(b.dataset.go)});
+$("home").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;showHome(false);store.set("seenHome","1");S.step="papel";if(isMob())S.sheet=true;location.hash=b.dataset.go;setTab(b.dataset.go)});
 $("homeBtn").onclick=()=>showHome(true);$("homeBtn").onkeydown=e=>{if(e.key==="Enter")showHome(true)};
 $("steps").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;const st=b.dataset.s;if(isMob()){S.sheet=!(S.sheet&&S.step===st)}S.step=st;save();syncPanels();$("panel").scrollTop=0});
 $("dbBtn").onclick=()=>{S.prevStep=S.step==="config"?S.prevStep:S.step;S.step=S.step==="config"?(S.prevStep||"conteudo"):"config";S.sheet=true;syncPanels()};
-$("cfgBack").onclick=()=>{S.step=S.prevStep||"conteudo";syncPanels()};
-const NEXT={conteudo:["visual","Próximo: Aparência"],visual:["imprimir","Próximo: Imprimir"],imprimir:null};
+$("cfgBack").onclick=()=>{S.step=S.prevStep||"papel";syncPanels()};
+const NEXT={papel:["conteudo","Próximo"],conteudo:["visual","Próximo"],visual:["imprimir","Próximo"],imprimir:null},PREV={conteudo:"papel",visual:"conteudo",imprimir:"visual"};
+$("prevStep").onclick=()=>{const p=PREV[S.step];if(!p)return;S.step=p;save();syncPanels();$("panel").scrollTop=0};
 $("nextStep").onclick=()=>{const n=NEXT[S.step];if(!n)return;S.step=n[0];save();syncPanels();$("panel").scrollTop=0};
 $("pdf2").onclick=()=>makePDF(false);$("prt2").onclick=()=>$("prt").click();
 $("gChk").onchange=e=>{S.guides=e.target.checked;$("gBtn").style.color=S.guides?"var(--sel)":"";store.set("guides",S.guides?"1":"0");overlay()};
@@ -1284,16 +1294,20 @@ $("rText").addEventListener("input",e=>{S.env.remForm.text=e.target.value;save()
 $("rAdd").onclick=()=>{const f=S.env.remForm;if(!(f.text||"").trim()){toast("Escreva o texto do remetente.");$("rText").focus();return}const L=S.env.remL,rec={text:f.text.trim(),qty:f.qty||1};if(editR>=0){rec.k=L[editR].k;L[editR]=rec;editR=-1}else{rec.k="r"+uidk();L.push(rec)}f.text="";f.qty=1;remFormUI();save();render()};
 $("rCancel").onclick=()=>{editR=-1;S.env.remForm.text="";S.env.remForm.qty=1;remFormUI()};
 $("rList").addEventListener("click",e=>{const L=S.env.remL,d=e.target.closest("[data-del]");if(d){L.splice(+d.dataset.del,1);editR=-1;remFormUI();save();render();return}const li=e.target.closest("li[data-i]");if(!li)return;editR=+li.dataset.i;const r=L[editR];Object.assign(S.env.remForm,{text:r.text,qty:r.qty||1});remFormUI();select("t_nome",r.k)});
-function syncPanels(){const t=S.tab,g=G(),P=g.p;const STEP={nomes:"conteudo",menu:"conteudo",estilo:"visual",emblemas:"visual",bandeiras:"visual",moldura:"visual",papel:"imprimir",print:"imprimir",config:"config"};if(!["conteudo","visual","imprimir","config"].includes(S.step))S.step="conteudo";document.querySelectorAll("#steps [data-s]").forEach(b=>b.setAttribute("aria-current",b.dataset.s===S.step));$("panel").classList.toggle("open",!!S.sheet);const nx=NEXT[S.step];$("pfoot").hidden=!nx;if(nx)$("nextStep").textContent=nx[1]+(S.step==="imprimir"?"":" →");$("gChk").checked=!!S.guides;$("s1lbl").textContent=t==="cardapio"?"Pratos":t==="etiquetas"?"Etiquetas":"Nomes";
- const INTRO={conteudo:t==="prismas"?"Escreva ou cole os nomes, um em cada linha. Pode abreviar o posto: “VA Barroso” vira Vice-Almirante Barroso.":t==="etiquetas"?"Escolha o tipo de etiqueta, preencha os dados e clique em Adicionar. Repita para cada pessoa.":"Escreva os pratos, um em cada linha. Use # no começo da linha para um título, como “# Sobremesa”.",visual:"Escolha um modelo. Depois, se quiser, toque em qualquer texto na folha para mudar só ele.",imprimir:"Confira a folha ao lado e clique em Baixar PDF. Na impressora, escolha tamanho real (100%).",config:"Cadastre as autoridades para que os dados se preencham sozinhos nas etiquetas."};$("intro").textContent=INTRO[S.step]||"";
+function miniSheet(L){let r="";const tent=GD().tent;for(let i=0;i<L.per;i++){const x=L.mL+(i%L.cols)*(L.CW+L.gx),y=L.mT+Math.floor(i/L.cols)*(L.CH+L.gy);r+=`<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${L.CW.toFixed(2)}" height="${L.CH.toFixed(2)}" rx=".2" fill="#eaf0ff" stroke="#2f6bff" stroke-width=".12"/>`;if(tent)r+=`<line x1="${x.toFixed(2)}" x2="${(x+L.CW).toFixed(2)}" y1="${(y+L.FHk).toFixed(2)}" y2="${(y+L.FHk).toFixed(2)}" stroke="#2f6bff" stroke-width=".08" stroke-dasharray=".3 .3"/>`}return`<svg viewBox="0 0 ${L.PW} ${L.PH}" aria-hidden="true"><rect width="${L.PW}" height="${L.PH}" fill="#fff" stroke="#c9ced6" stroke-width=".15"/>${r}</svg>`}
+function renderLay(){const g=G(),gd=GD(),keep=[g.mode,g.per],opts=[["exact",0]].concat((S.tab==="cardapio"?[1,4]:[2,4]).map(n=>["fill",n]));
+ $("layCards").innerHTML=opts.map(([m,n])=>{g.mode=m;if(n)g.per=n;const L=layout(),on=keep[0]===m&&(m==="exact"||keep[1]===n);return`<button data-lay="${m}:${n}" aria-pressed="${on}">${miniSheet(L)}<b>${m==="exact"?"Tamanho padrão":n+" por folha"}</b><small>${m==="exact"?L.per+" por folha · ":""}${br(L.W*L.k,1)} × ${br(L.FH*L.k,1)} cm${m==="exact"?"":" cada"}</small></button>`}).join("");g.mode=keep[0];g.per=keep[1]}
+$("layCards").addEventListener("click",e=>{const b=e.target.closest("[data-lay]");if(!b)return;const[m,n]=b.dataset.lay.split(":");snap();G().mode=m;if(+n)G().per=+n;save();syncPanels();render()});
+function syncPanels(){const t=S.tab,g=G(),P=g.p;const STEP={nomes:"conteudo",menu:"conteudo",estilo:"visual",emblemas:"visual",bandeiras:"visual",moldura:"visual",papel:"papel",print:"imprimir",config:"config"};if(!["papel","conteudo","visual","imprimir","config"].includes(S.step))S.step="papel";document.querySelectorAll("#steps [data-s]").forEach(b=>b.setAttribute("aria-current",b.dataset.s===S.step));$("panel").classList.toggle("open",!!S.sheet);const nx=NEXT[S.step],LBL={conteudo:t==="cardapio"?"Pratos":t==="etiquetas"?"Etiquetas":"Nomes",visual:"Aparência",imprimir:"Imprimir"};$("pfoot").hidden=S.step==="config";$("nextStep").hidden=!nx;if(nx)$("nextStep").textContent=`Próximo: ${LBL[nx[0]]} →`;$("prevStep").hidden=!PREV[S.step];$("gChk").checked=!!S.guides;$("s1lbl").textContent=t==="cardapio"?"Pratos":t==="etiquetas"?"Etiquetas":"Nomes";
+ const INTRO={papel:t==="etiquetas"?"Comece pela folha de etiquetas que você tem. A marca e o número estão escritos na caixa (por exemplo Pimaco A4263).":t==="cardapio"?"Comece escolhendo o tamanho do papel e quantos cardápios cabem em cada folha. Ao lado você vê como a folha fica.":"Comece escolhendo o tamanho do papel e quantos prismas cabem em cada folha. Ao lado você vê como a folha fica.",conteudo:t==="prismas"?"Escreva ou cole os nomes, um em cada linha. Pode abreviar o posto: “VA Barroso” vira Vice-Almirante Barroso.":t==="etiquetas"?"Escolha o tipo de etiqueta, preencha os dados e clique em Adicionar. Repita para cada pessoa.":"Escreva os pratos, um em cada linha. Use # no começo da linha para um título, como “# Sobremesa”.",visual:"Escolha um modelo. Depois, se quiser, toque em qualquer texto na folha para mudar só ele.",imprimir:"Pronto! Confira a folha ao lado e clique em Baixar PDF. Na hora de imprimir, escolha tamanho real (100%).",config:"Cadastre as autoridades para que os dados se preencham sozinhos nas etiquetas."};$("intro").textContent=INTRO[S.step]||"";
  document.querySelectorAll("[data-panel]").forEach(s=>{const p=s.dataset.panel;let v=STEP[p]===S.step;if(p==="menu"&&t!=="cardapio")v=false;if(p==="nomes"&&t==="cardapio"&&!M.per)v=false;s.hidden=!v});
  $("mCopiesBox").hidden=M.per;const et=t==="etiquetas",ty=S.env.type;$("envBox").hidden=!et;$("nameBox").hidden=et;$("secMil").hidden=ty!=="mil";$("secEsp").hidden=ty!=="esp";$("secEspd").hidden=ty!=="espd";$("secRem").hidden=ty!=="rem";$("envType").value=ty;if(et){renderVis();renderMil()}$("nomesTitle").textContent=et?"Etiquetas":t==="cardapio"?"Autoridades":"Nomes";if(S.step==="config")renderDB();$("paperTent").hidden=t==="etiquetas";$("paperLabel").hidden=t!=="etiquetas";
  if(t==="etiquetas"){const m=MODELS[g.model]||MODELS[0];$("brand").value=m.b;fillModels(m.b);$("model").value=m.id;const L=layout();$("modelInfo").textContent=`${br(P.faceW*10,1)} × ${br(P.faceH*10,1)} mm · ${L.cols} × ${L.rows} = ${L.per} por folha · papel ${PAPERS[g.paper].n}`;
   $("modelNote").textContent=m.b==="Personalizado"?"Ajuste largura e altura clicando na etiqueta (quadro inteiro) ou mude o modelo.":m.est?"Margens estimadas (grade centralizada): confira com o teste de alinhamento.":m.b==="Colacril"||m.b==="Maxprint"?"Mesma grade da referência Pimaco equivalente. Confira com o teste de alinhamento na primeira vez.":m.b==="Avery"||m.b==="Folha comum"?"Grade padrão do modelo. Confira com o teste de alinhamento.":"Medidas e margens da tabela de referências do fabricante. Confira com o teste na primeira vez.";
-  $("skip").value=g.skip;$("offX").value=g.offX;$("offY").value=g.offY}
+  $("skip").value=g.skip;$("offX").value=g.offX;$("offY").value=g.offY;$("labPrev").innerHTML=miniSheet(L)}
  else{$("paper").value=g.paper;document.querySelectorAll("#sizeMode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===g.mode));$("exactBox").hidden=g.mode!=="exact";$("fillBox").hidden=g.mode!=="fill";
   const{w:PW,h:PH}=paper(),CH0=GD().tent?P.faceH*2:P.faceH;$("perSheet").innerHTML=GD().per.map(n=>{const b=bestGrid(n,P.faceW,CH0,PW,PH,P.minM,P.gapX,P.gapY);return`<option value="${n}">${n} por folha · face ${br(P.faceW*b.k,1)} × ${br(P.faceH*b.k,1)} cm</option>`}).join("");$("perSheet").value=g.per;
-  $("pW").value=P.faceW;$("pH").value=P.faceH;$("pGX").value=P.gapX;$("pGY").value=P.gapY;$("pMin").value=P.minM;$("marks").checked=g.marks;
+  renderLay();$("pW").value=P.faceW;$("pH").value=P.faceH;$("pGX").value=P.gapX;$("pGY").value=P.gapY;$("pMin").value=P.minM;$("marks").checked=g.marks;
   const L=layout();$("sizeInfo").textContent=g.mode==="exact"?`Cabem ${L.per} por folha (${L.cols} × ${L.rows}). Para ficarem maiores, use “Preencher a folha”.`:`Cada face sai com ${br(L.W*L.k,1)} × ${br(L.FH*L.k,1)} cm, tudo aumentado na mesma proporção.`}
  $("artMode").value=g.artMode;$("artHide").checked=g.artHide;const a=ART[t];$("artImg").src=a?a.src:ANCORA;$("artImg").style.opacity=a?1:.15;$("artDel").disabled=!a;$("artWhere").textContent=t==="prismas"?"dos prismas":t==="etiquetas"?"das etiquetas":"dos cardápios";
  $("artSize").textContent=`Proporção ideal: ${br(P.faceW)} × ${br(P.faceH)} cm (ex.: ${Math.round(P.faceW/2.54*300)} × ${Math.round(P.faceH/2.54*300)} px).`;
