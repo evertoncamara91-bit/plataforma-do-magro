@@ -160,6 +160,22 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--sel);outline-off
 .pop h4{font-size:12px;color:var(--mute);margin:10px 0 4px;font-weight:600}.pop h4:first-child{margin-top:0}
 .pacts{display:flex;gap:6px;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.pacts button{flex:1;border:1px solid var(--line);background:var(--chrome);border-radius:8px;padding:7px;font-weight:600;font-size:12px;cursor:pointer}
 .empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
+body{font-size:15px}
+.panel input[type=text],.panel input[type=number],.panel select{font-size:16px;min-height:44px}.panel textarea{font-size:16px;min-height:150px}
+.panel .btn{min-height:44px}.panel h2{font-size:16px}
+.intro{order:-1;margin:16px 0 0;padding:12px 14px;border-radius:10px;background:var(--accbg);color:light-dark(#1d3f9e,#bcd0ff);font-size:14px;line-height:1.45}
+details.adv{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:0 12px}details.adv>summary{font-weight:600;font-size:14px;padding:12px 0;cursor:pointer;color:var(--mute)}details.adv[open]{padding-bottom:12px}
+details.sec>summary{list-style:none;cursor:pointer;font-weight:700;font-size:16px;display:flex;flex-direction:column;gap:2px}details.sec>summary::-webkit-details-marker{display:none}details.sec>summary span{font-weight:400;font-size:13px;color:var(--mute)}details.sec>summary::after{content:"Abrir ▾";font-size:12px;font-weight:600;color:var(--acc);margin-top:4px}details.sec[open]>summary::after{content:"Fechar ▴"}details.sec[open]>summary{margin-bottom:12px}
+.home{position:absolute;inset:0;z-index:40;background:var(--ws);overflow:auto;display:flex;align-items:flex-start;justify-content:center;padding:6vh 20px 40px}
+.homein{max-width:900px;width:100%;text-align:center}.homein h1{font:700 clamp(28px,4vw,40px)/1.15 Playfair,Georgia,serif;margin:0 0 8px}.homein>p{color:var(--mute);margin:0 0 28px;font-size:16px}
+.hcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.hcards button{background:var(--chrome);border:1px solid var(--line);border-radius:16px;padding:26px 20px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:var(--ink);transition:border-color .15s,transform .15s}
+.hcards button:hover{border-color:var(--acc);transform:translateY(-2px)}.hcards svg{width:56px;height:56px}.hcards b{font-size:18px}.hcards span{color:var(--mute);font-size:14px;line-height:1.4}
+.hsmall{color:var(--mute);margin-top:26px;font-size:14px}.hsmall b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--acc);color:#fff;font-size:11px}
+#homeBtn{cursor:pointer}
+.tin{width:min(260px,40vw);height:36px;border:1px solid var(--line);border-radius:8px;padding:0 10px;font-size:14px;background:var(--chrome);color:var(--ink)}.tin:focus{outline:2px solid var(--sel);outline-offset:-1px}
+.scopeseg{display:flex;background:var(--hov);border-radius:9px;padding:3px;gap:2px;flex:none}.scopeseg button{border:0;background:none;border-radius:7px;padding:6px 10px;font-weight:600;font-size:13px;color:var(--mute);cursor:pointer;white-space:nowrap}.scopeseg button[aria-pressed=true]{background:var(--chrome);color:var(--ink);box-shadow:0 1px 2px #0002}
+.ctx .tl{font-size:12px;color:var(--mute);margin-right:2px}
 @media(max-width:820px){.app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}.ws{grid-column:1;grid-row:1}
  #steps{grid-row:2;grid-column:1;border-right:0;border-top:1px solid var(--line);border-bottom:0;padding:6px 8px}
  .panel{grid-area:auto;position:absolute;top:auto;left:0;right:0;bottom:58px;width:auto;z-index:20;display:block;height:74%;max-height:74%;padding-top:4px;overflow:auto;border-radius:16px 16px 0 0;box-shadow:0 -10px 40px #0003;border:0;transform:translateY(110%);transition:transform .2s;background:var(--chrome)}
@@ -169,7 +185,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--sel);outline-off
 </head>
 <body>
 <header class="top">
-<img id="hdrlogo" alt="" hidden><span class="brandw"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26 16 5l12 21z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M10.5 26 16 16.5 21.5 26z" fill="#2f6bff"/></svg><span class="brand">Cerimonial</span></span>
+<img id="hdrlogo" alt="" hidden><span class="brandw" id="homeBtn" role="button" tabindex="0" title="Início"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26 16 5l12 21z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M10.5 26 16 16.5 21.5 26z" fill="#2f6bff"/></svg><span class="brand">Cerimonial</span></span>
 <nav class="tabs"><a href="#prismas" data-tab="prismas">Prismas</a><a href="#etiquetas" data-tab="etiquetas">Etiquetas</a><a href="#cardapio" data-tab="cardapio">Cardápio</a></nav>
 <span class="sp"></span>
 <button class="ib" id="undo" title="Desfazer (Ctrl+Z)" aria-label="Desfazer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
@@ -179,7 +195,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--sel);outline-off
 <button class="dl" id="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg><span>Baixar PDF</span></button>
 </header>
 <div class="app">
-<nav id="steps" aria-label="Passos"><button data-s="conteudo"><b>1</b>Conteúdo</button><button data-s="visual"><b>2</b>Visual</button><button data-s="imprimir"><b>3</b>Imprimir</button></nav>
+<nav id="steps" aria-label="Passos"><button data-s="conteudo"><b>1</b><span id="s1lbl">Nomes</span></button><button data-s="visual"><b>2</b>Aparência</button><button data-s="imprimir"><b>3</b>Imprimir</button></nav>
 <aside class="panel" id="panel">
 <section data-panel="nomes" style="order:1"><h2><span id="nomesTitle">Nomes</span></h2>
 <div id="envBox" hidden>
@@ -234,6 +250,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--sel);outline-off
 <p class="hint">Um por linha, com o posto na frente (VA, CA, CMG… viram o posto por extenso). Termine com x2 para duas cópias. A mesma lista vale para as três abas.</p>
 <div class="row"><button class="lnk" id="sample">Ver exemplo</button><button class="lnk" id="clear" style="color:var(--mute)">Limpar</button></div>
 <ul class="ppl" id="ppl"></ul></div></section>
+<p class="intro" id="intro" style="order:-1"></p>
 <section data-panel="menu" style="order:0"><h2>Pratos</h2>
 <div class="fld"><label for="mTitle">Título</label><input type="text" id="mTitle"></div>
 <div class="fld" style="margin-top:10px"><label for="mFront">Pratos (linha com # vira título de seção)</label><textarea id="mFront" spellcheck="false"></textarea></div>
@@ -243,9 +260,9 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--sel);outline-off
 <h3>Quantidade</h3>
 <label class="tg">Um por autoridade, com o nome<input type="checkbox" id="mPer"></label>
 <div class="fld" id="mCopiesBox"><label for="mCopies">Quantos cardápios</label><input type="number" id="mCopies" min="1" max="200"></div></section>
-<section data-panel="estilo" style="order:3"><h2>Estilo</h2>
+<section data-panel="estilo" style="order:3"><h2>Escolha o modelo</h2>
 <div class="themes" id="themes"></div>
-<h3>Linha do evento</h3><input type="text" id="evt" placeholder="Visita da Delegação Italiana · 25/11/2026">
+<h3>Frase do evento (opcional)</h3><input type="text" id="evt" placeholder="Visita da Delegação Italiana · 25/11/2026">
 <h3>Texto</h3><label class="tg">Nome em MAIÚSCULAS<input type="checkbox" id="caps"></label></section>
 <section data-panel="papel" style="order:7"><h2>Papel</h2>
 <div id="paperTent">
@@ -255,35 +272,35 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--sel);outline-off
 <div id="exactBox"><div class="grid2" style="margin-top:10px"><div class="fld"><label for="pW">Largura da face (cm)</label><input type="number" id="pW" step="0.05" data-k="faceW"></div><div class="fld"><label for="pH">Altura da face (cm)</label><input type="number" id="pH" step="0.05" data-k="faceH"></div></div></div>
 <div id="fillBox" class="fld" style="margin-top:10px"><label for="perSheet">Quantos por folha</label><select id="perSheet"></select></div>
 <p class="hint" id="sizeInfo"></p>
-<h3>Espaço entre eles e borda</h3>
+<details class="adv"><summary>Opções avançadas</summary><h3>Espaço entre eles e borda</h3>
 <div class="grid2"><div class="fld"><label for="pGX">Entre colunas (cm)</label><input type="number" id="pGX" step="0.05" data-k="gapX"></div><div class="fld"><label for="pGY">Entre linhas (cm)</label><input type="number" id="pGY" step="0.05" data-k="gapY"></div><div class="fld"><label for="pMin">Borda mínima (cm)</label><input type="number" id="pMin" step="0.05" data-k="minM"></div></div>
-<label class="tg" style="margin-top:6px">Marcas de corte e dobra<input type="checkbox" id="marks"></label>
+<label class="tg" style="margin-top:6px">Marcas de corte e dobra<input type="checkbox" id="marks"></label></details>
 </div>
 <div id="paperLabel">
 <div class="fld"><label for="brand">Marca da folha</label><select id="brand"></select></div>
 <div class="fld" style="margin-top:10px"><label for="model">Modelo</label><select id="model"></select></div>
 <p class="hint" id="modelInfo"></p>
 <div class="note" id="modelNote"></div>
-<h3>Folha já usada</h3>
+<details class="adv"><summary>Folha já usada ou impressora desalinhada</summary><h3>Folha já usada</h3>
 <div class="fld"><label for="skip">Começar na etiqueta nº</label><input type="number" id="skip" min="1" max="200"></div>
 <h3>Ajuste fino da impressora</h3>
 <div class="grid2"><div class="fld"><label for="offX">Para a direita (mm)</label><input type="number" id="offX" step="0.5"></div><div class="fld"><label for="offY">Para baixo (mm)</label><input type="number" id="offY" step="0.5"></div></div>
 <div class="row" style="margin-top:12px"><button class="btn" id="test">Baixar teste de alinhamento</button></div>
-<p class="hint">Imprima o teste em folha comum e compare com a folha de etiquetas contra a luz.</p>
+<p class="hint">Imprima o teste em folha comum e compare com a folha de etiquetas contra a luz.</p></details>
 </div></section>
-<section data-panel="bandeiras" style="order:5"><h2>Bandeiras</h2>
+<section data-panel="bandeiras" style="order:5"><details class="sec"><summary>Bandeiras <span>Brasil e país visitante nos cantos</span></summary>
 <label class="tg">Mostrar nos cantos de baixo<input type="checkbox" id="flagOn"></label>
 <div class="fld" style="margin-top:8px"><label for="flagCode">País visitante</label><select id="flagCode"></select></div>
 <label class="tg">Brasil à direita<input type="checkbox" id="flagSwap"></label>
 <label class="tg">Só a bandeira do visitante<input type="checkbox" id="flagBr"></label>
 <div class="flagpv"><img id="fpL" alt=""><img id="fpR" alt=""></div>
-<p class="hint">Clique numa bandeira na folha para mudar tamanho, intensidade e degradê.</p></section>
-<section data-panel="moldura" style="order:6"><h2>Moldura do evento</h2>
+<p class="hint">Clique numa bandeira na folha para mudar tamanho, intensidade e degradê.</p></details></section>
+<section data-panel="moldura" style="order:6"><details class="sec"><summary>Moldura do evento <span>Use uma arte sua no fundo</span></summary>
 <p class="hint" style="margin-top:0">Suba uma arte (PNG ou JPG) para o fundo de cada face <span id="artWhere"></span>. PNG com miolo transparente deixa o texto por cima da arte.</p>
 <div class="thumb"><img id="artImg" alt=""><div class="row"><input type="file" id="artFile" accept="image/*" hidden><button class="btn" id="artPick">Subir arte</button><button class="lnk" id="artDel" style="color:var(--mute)">Remover</button></div></div>
 <div class="fld"><label for="artMode">Encaixe</label><select id="artMode"><option value="stretch">Esticar na face</option><option value="cover">Cobrir (corta o excesso)</option><option value="contain">Caber inteira</option></select></div>
 <label class="tg">Esconder a moldura do estilo<input type="checkbox" id="artHide"></label>
-<p class="hint" id="artSize"></p></section>
+<p class="hint" id="artSize"></p></details></section>
 <section data-panel="emblemas" style="order:4"><h2>Emblemas</h2>
 <div class="thumb"><img id="imgL" alt=""><div><label class="tg" style="padding:0 0 6px">Emblema 1<input type="checkbox" id="showL"></label><div class="row"><input type="file" id="fileL" accept="image/*" hidden><button class="btn" data-f="fileL">Trocar</button><button class="lnk" data-r="L" style="color:var(--mute)">Original</button></div></div></div>
 <div class="thumb"><img id="imgR" alt=""><div><label class="tg" style="padding:0 0 6px">Emblema 2<input type="checkbox" id="showR"></label><div class="row"><input type="file" id="fileR" accept="image/*" hidden><button class="btn" data-f="fileR">Trocar</button><button class="lnk" data-r="R" style="color:var(--mute)">Original</button></div></div></div>
@@ -319,14 +336,21 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--sel);outline-off
 <div class="sum"><small>Pronto para imprimir</small><b id="sumTxt">—</b><small id="sumSub"></small></div>
 <button class="pbtn" id="pdf2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Baixar PDF</button>
 <button class="btn" id="prt2" style="width:100%;margin-top:8px" hidden>Imprimir direto</button>
-<label class="tg" style="margin-top:10px">Guias de impressão na tela<input type="checkbox" id="gChk"></label>
+<label class="tg" style="margin-top:10px">Mostrar margens de segurança na tela<input type="checkbox" id="gChk"></label>
 <p class="hint">Na impressora, use papel do tamanho escolhido e escala 100% (Tamanho real). As guias não saem no papel.</p></section>
 <div class="pfoot" id="pfoot"><button class="btn" id="nextStep"></button></div>
 </aside>
+<div class="home" id="home" hidden><div class="homein">
+<h1>O que você vai preparar?</h1><p>Escolha uma opção. Você pode trocar depois pelas abas lá em cima.</p>
+<div class="hcards">
+<button data-go="prismas"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40 24 8l18 32z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M15 40 24 24l9 16z" fill="#2f6bff"/></svg><b>Prismas de mesa</b><span>Cartão dobrado com o nome de cada autoridade</span></button>
+<button data-go="etiquetas"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="36" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 20h16M12 26h22M12 31h12" stroke="#2f6bff" stroke-width="2.4" stroke-linecap="round"/></svg><b>Etiquetas de envelope</b><span>Destinatário, esposa ou remetente, em folha adesiva</span></button>
+<button data-go="cardapio"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 40 24 6l14 34z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M18 26h12M17 31h14M16 36h16" stroke="#2f6bff" stroke-width="2.2" stroke-linecap="round"/></svg><b>Cardápio</b><span>Cardápio dobrado para a mesa, frente e verso</span></button>
+</div><p class="hsmall">Em 3 passos: <b>1</b> escreva os nomes, <b>2</b> escolha a aparência, <b>3</b> baixe o PDF e imprima.</p></div></div>
 <main class="ws">
 <div class="ctx" id="ctx"></div>
 <div class="canvasArea" id="area"><div id="pages"></div></div>
-<div class="zoom"><button id="zOut" aria-label="Diminuir zoom">−</button><span id="zVal">100%</span><button id="zIn" aria-label="Aumentar zoom">+</button><button id="zFit">Ajustar</button><span style="width:1px;height:20px;background:var(--line)"></span><button id="gBtn" title="Mostrar o contorno de corte, a margem de segurança e o limite da impressora (não sai na impressão)">Guias</button></div>
+<div class="zoom"><button id="zOut" aria-label="Diminuir zoom">−</button><span id="zVal">100%</span><button id="zIn" aria-label="Aumentar zoom">+</button><button id="zFit">Ajustar</button><span style="width:1px;height:20px;background:var(--line)"></span><button id="gBtn" title="Mostrar o contorno de corte, a margem de segurança e o limite da impressora (não sai na impressão)">Margens</button></div>
 <div class="toast" id="toast" hidden></div>
 </main>
 </div>
@@ -810,7 +834,7 @@ const key=p=>p?(p.k||(p.posto+"|"+p.nome)):"_";
 function eff(k){const g=G();return k&&g.ov[k]?{...g.p,...g.ov[k]}:g.p}
 const curP=()=>S.scope==="one"&&S.sel.item?eff(S.sel.item):G().p;
 function clampK(k,v){const d=DEFS[k];if(!d)return v;v=Math.min(d.max,Math.max(d.min,v));return+(Math.round(v/d.step)*d.step).toFixed(4)}
-function setp(k,v,all){const g=G();if(typeof v==="number")v=clampK(k,v);if(!all&&S.scope==="one"&&S.sel.item&&!SHEETK.has(k))(g.ov[S.sel.item]||(g.ov[S.sel.item]={}))[k]=v;else g.p[k]=v;if(S.tab==="etiquetas"&&SHEETK.has(k))g.model=MODELS.length-1}
+function setp(k,v,all){const g=G();if(typeof v==="number")v=clampK(k,v);if(!all&&S.scope==="one"&&S.sel.item&&!SHEETK.has(k))(g.ov[S.sel.item]||(g.ov[S.sel.item]={}))[k]=v;else{g.p[k]=v;if(!SHEETK.has(k))for(const o in g.ov){delete g.ov[o][k];if(!Object.keys(g.ov[o]).length)delete g.ov[o]}}if(S.tab==="etiquetas"&&SHEETK.has(k))g.model=MODELS.length-1}
 /* ---------- desfazer / refazer ---------- */
 const UND=[],RED=[];
 const snapObj=()=>JSON.stringify({t:S.tab,g:S.g[S.tab],menu:S.menu,env:S.env,evt:S.c.evt,list:$("list").value});
@@ -980,7 +1004,7 @@ function hitAt(pi,pt){const L=LAY;for(const it of HITS[pi]||[]){if(pt.x<it.x||pt
   return{pi,it,f,bx:null}}return{pi,it,f:null,bx:null}}return null}
 function onHover(e){if(drag)return;const pi=+e.currentTarget.dataset.pi,h=hitAt(pi,ptOf(e.currentTarget,e));e.currentTarget.style.cursor=h&&h.bx?(h.bx.b===S.sel.b?"move":"pointer"):"default";hov(h)}
 let drag=null;
-function select(b,item){if(b&&S.sheet&&isMob()){S.sheet=false;$("panel").classList.remove("open")}const ch=S.sel.b!==b||S.sel.item!==item;S.sel={b,item};if(ch){closePop();renderCtx()}overlay();pplMark()}
+function select(b,item){if(b&&S.sheet&&isMob()){S.sheet=false;$("panel").classList.remove("open")}const ch=S.sel.b!==b||S.sel.item!==item;if(ch&&b&&b!=="card"&&item&&item!=="_")S.scope="one";if(ch&&(!item||item==="_"))S.scope="all";S.sel={b,item};if(ch){closePop();renderCtx()}overlay();pplMark()}
 let lastDown=null;
 function onDown(e){const cv=e.currentTarget,pi=+cv.dataset.pi,pt=ptOf(cv,e),h=hitAt(pi,pt);closePop();
  if(h&&h.bx&&h.bx.ed){const now=Date.now();if(lastDown&&now-lastDown.t<450&&lastDown.b===h.bx.b&&lastDown.k===h.it.k&&lastDown.pi===pi){lastDown=null;e.preventDefault();select(h.bx.b,h.it.k);openEditor(pi,boxPage(h.it,h.f,h.bx),h.bx.ed);return}lastDown={t:now,b:h.bx.b,k:h.it.k,pi}}else lastDown=null;
@@ -1019,32 +1043,32 @@ function openEditor(pi,r,ed){closeEditor();const P=PG[pi];if(!P)return;const k=p
 function onDbl(e){const cv=e.currentTarget,pi=+cv.dataset.pi,h=hitAt(pi,ptOf(cv,e));if(h&&h.bx&&h.bx.ed){select(h.bx.b,h.it.k);openEditor(pi,boxPage(h.it,h.f,h.bx),h.bx.ed)}}
 function renameKey(a,b){if(a===b)return;for(const t in S.g){const ov=S.g[t].ov;if(ov[a]){ov[b]=ov[a];delete ov[a]}}if(S.sel.item===a)S.sel.item=b}
 function setSel(sel,v){if(![...sel.options].some(o=>o.value===v)){const o=document.createElement("option");o.value=o.textContent=v;sel.append(o)}sel.value=v}
-function applyEdit(ed,v){const t=ed.k,one=v.replace(/\s*\n\s*/g," ").trim();
- if(t==="person"){const p=ed.p,old=key(p);p[ed.f]=one;renameKey(old,key(p));$("list").value=people.map(q=>(q.posto?q.posto+"; ":"")+q.nome+(q.qty>1?" x"+q.qty:"")).join("\n");readList();renderPpl()}
+function applyEdit(ed,v,live){const t=ed.k,one=live?v.replace(/\s*\n\s*/g," "):v.replace(/\s*\n\s*/g," ").trim();
+ if(t==="person"){const p=ed.p,old=key(p);p[ed.f]=one.trim();renameKey(old,key(p));$("list").value=people.map(q=>(q.posto?q.posto+"; ":"")+q.nome+(q.qty>1?" x"+q.qty:"")).join("\n");readList();renderPpl()}
  else if(t==="evt")S.c.evt=one;
  else if(t==="title"){if(ed.back)S.menu.titleB=one;else S.menu.title=one}
  else if(t==="menuLine"){const prop=ed.back?"back":"front",L=S.menu[prop].split("\n"),isH=(L[ed.li]||"").trim().startsWith("#");L[ed.li]=(isH?"# ":"")+one.replace(/^#+\s*/,"");S.menu[prop]=L.join("\n")}
  else if(t==="rec"){const p=ed.p;if(ed.f==="postoComp"){p.posto=one;p.comp=""}else if(ed.f==="cargo"||ed.f==="end")p[ed.f]=v.trim();else p[ed.f]=one;renderMil()}
  else if(t==="wrec"){ed.p[ed.f]=one;if(ed.f==="trat")ed.p.useTrat=!!one}
  else if(t==="remRec"){const L=(ed.p.text||"").split("\n");L[ed.li]=one;ed.p.text=L.join("\n")}
- syncInputs();save();render();renderCtx()}
+ syncInputs();save();render();if(!live)renderCtx()}
 function syncInputs(){$("evt").value=S.c.evt||"";$("mTitle").value=S.menu.title;$("mTitleB").value=S.menu.titleB;$("mFront").value=S.menu.front;$("mBack").value=S.menu.back;const E=S.env;wFormUI("esp");wFormUI("espd");remFormUI();$("fEndOn").checked=E.showEnd!==false;$("fEndBox").hidden=E.showEnd===false;formUI();renderMil()}
 /* ---------- barra contextual ---------- */
 const IC={sp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M2 3v18M22 3v18" stroke-width="1.4"/></svg>',op:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>',rs:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l18 18M10.6 6.1A9.7 9.7 0 0 1 12 6c5 0 9 6 9 6a17 17 0 0 1-3.1 3.6M6.6 6.6C4.3 8.1 3 12 3 12s4 6 9 6a8.8 8.8 0 0 0 4.4-1.2"/></svg>',img:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>',ctr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M7 7h10M5 12h14M8 17h8"/></svg>'};
 const stepper=(k,lbl)=>{const d=DEFS[k];return`<span class="step" title="${lbl||d.l}"><button data-st="${k}:-1" aria-label="Diminuir">−</button><input data-k="${k}" inputmode="decimal" aria-label="${lbl||d.l}"><span class="u">${d.u==="pt"?"":d.u}</span><button data-st="${k}:1" aria-label="Aumentar">+</button></span>`};
 const fontSel=k=>`<select data-fk="${k}" aria-label="Fonte" title="Fonte">${Object.entries(FONTS).map(([v,[n]])=>`<option value="${v}">${n}</option>`).join("")}</select>`;
 const colBtn=k=>`<button class="cb" data-pop="color:${k}" title="Cor" aria-label="Cor"><span class="sw" data-sw="${k}"></span></button>`;
-function renderCtx(){const el=$("ctx"),b=S.sel.b,gd=GD();if(!b){el.innerHTML=`<span class="hintc">Clique num texto, emblema ou bandeira na folha para editar. Clique duas vezes num texto para reescrever.</span>`;return}
+function renderCtx(){const el=$("ctx"),b=S.sel.b,gd=GD();if(!b){el.innerHTML=`<span class="hintc">Toque num nome ou texto na folha para mudar o que está escrito, o tamanho ou a cor.</span>`;return}
  const blk=BL()[b]||{},parts=[];const it=S.sel.item&&items().find(p=>key(p)===S.sel.item);
  parts.push(`<span class="lbl">${b==="card"?(S.tab==="cardapio"?"Cardápio":S.tab==="etiquetas"?"Etiqueta":"Prisma"):blk.n}</span>`);
- {const sl=findSel();if(sl&&sl.bx&&sl.bx.ed)parts.push(`<button class="cb" data-act="edit" title="Reescrever o texto (ou clique duas vezes)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Editar</button>`)}
+ {const sl=findSel();if(sl&&sl.bx&&sl.bx.ed)parts.push(`<span class="tl">Texto</span><input class="tin" id="ctxText" value="${esc(sl.bx.ed.v||"")}" aria-label="Texto" placeholder="Escreva aqui">${sl.bx.ed.k==="evt"||sl.bx.ed.k==="title"||sl.bx.ed.k==="menuLine"?`<span class="tl" title="Este texto é o mesmo em todos">(igual em todos)</span>`:""}`)}
  if(b==="card"){if(S.tab!=="etiquetas"&&G().mode==="fill")parts.push(`<span class="hintc">${br(LAY.W*LAY.k)} × ${br(LAY.FH*LAY.k)} cm por face</span>`);else parts.push(stepper("faceW","Largura")+stepper("faceH","Altura"))}
  else if(blk.flag)parts.push(`<select id="ctxFlag" aria-label="País" style="max-width:190px">${$("flagCode").innerHTML}</select>`);
  else{if(blk.f)parts.push(fontSel(blk.f));if(blk.sz)parts.push(stepper(blk.sz));if(blk.c)parts.push(colBtn(blk.c));if(blk.f2)parts.push(`<span class="vr"></span><span class="hintc">Títulos</span>`+fontSel(blk.f2)+stepper(blk.sz2)+(blk.c2?colBtn(blk.c2):""));
   if(blk.align)parts.push(`<button class="cb" data-act="align" title="Alinhamento do texto">${curP()[blk.align]==="center"?"Centralizado":"À esquerda"}</button>`);
   if(blk.img)parts.push(`<button class="cb" data-act="img" title="Trocar imagem">${IC.img}</button><button class="cb" data-act="hide" title="Ocultar">${IC.eye}</button>`)}
- parts.push(`<button class="cb" data-pop="more" title="Posição, giro, transparência e espaçamento"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>Mais</button>`);
- parts.push(`<span style="flex:1"></span><button class="scope" data-act="scope" title="Aplicar as mudanças em todos ou só neste">${S.scope==="one"&&it?"Só "+esc(it.nome.split(" ")[0]):"Todos"} ▾</button>`);
+ parts.push(`<button class="cb" data-pop="more" title="Posição, giro, transparência e espaçamento"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>Mais opções</button>`);
+ parts.push(`<span style="flex:1"></span><span class="tl">Mudar em:</span><span class="scopeseg"><button data-sc2="one" aria-pressed="${S.scope==="one"&&!!it}" ${it?"":"disabled"}>Só neste</button><button data-sc2="all" aria-pressed="${S.scope!=="one"||!it}">Em todos</button></span>`);
  el.innerHTML=parts.join("");const fl=$("ctxFlag");if(fl){fl.value=S.c.flag.code;fl.onchange=e=>{S.c.flag.code=e.target.value;$("flagCode").value=e.target.value;flagPv();save();render()}}syncCtx()}
 function alignSel(pos){const sl=findSel();if(!sl||!sl.bx)return;const blk=BL()[S.sel.b]||{},kx=blk.dx||S.sel.b+"DX",ky=blk.dy||S.sel.b+"DY",P=curP();if(!blk.dx&&!(kx in P))return;const W=LAY.W,H=LAY.FH,b=sl.bx,m=.3;snap();
  if(pos==="l")setp(kx,val(P,kx)+(m-b.x));if(pos==="c")setp(kx,val(P,kx)+(W/2-(b.x+b.w/2)));if(pos==="r")setp(kx,val(P,kx)+(W-m-(b.x+b.w)));
@@ -1053,7 +1077,9 @@ function syncCtx(){const P=curP();document.querySelectorAll("#ctx [data-k]").for
  const T=THEMES[S.c.theme];document.querySelectorAll("[data-sw]").forEach(s=>{const k=s.dataset.sw;s.style.background=P[k]||themeColor(k,T)});
  document.querySelectorAll("#pop input[type=range]").forEach(r=>{r.value=val(P,r.dataset.k);const o=document.querySelector(`#pop [data-o="${r.dataset.k}"]`);if(o)o.textContent=br(val(P,r.dataset.k))+" "+DEFS[r.dataset.k].u})}
 function themeColor(k,T){if(k.startsWith("et_"))return/^et_trat/.test(k)?T.evt:/^et_(posto|cargo)/.test(k)?T.posto:T.nome;return k.startsWith("posto")||k==="secC"?T.posto:k.startsWith("evt")||k.startsWith("sub")?T.evt:k.startsWith("rule")?T.rule:T.nome}
-$("ctx").addEventListener("click",e=>{const st=e.target.closest("[data-st]");if(st){const[k,dir]=st.dataset.st.split(":"),P=SHEETK.has(k)?G().p:curP(),d=DEFS[k],step=d.u==="pt"?1:d.step*(d.u==="°"?15:d.step<.1?2:1);snap();setp(k,val(P,k)+(+dir)*step);save();syncCtx();render();return}
+$("ctx").addEventListener("focusin",e=>{if(e.target.id==="ctxText")snap()});
+$("ctx").addEventListener("input",e=>{if(e.target.id!=="ctxText")return;const sl=findSel();if(sl&&sl.bx&&sl.bx.ed)applyEdit(sl.bx.ed,e.target.value,true)});
+$("ctx").addEventListener("click",e=>{const s2=e.target.closest("[data-sc2]");if(s2&&!s2.disabled){S.scope=s2.dataset.sc2;renderCtx();overlay();return}const st=e.target.closest("[data-st]");if(st){const[k,dir]=st.dataset.st.split(":"),P=SHEETK.has(k)?G().p:curP(),d=DEFS[k],step=d.u==="pt"?1:d.step*(d.u==="°"?15:d.step<.1?2:1);snap();setp(k,val(P,k)+(+dir)*step);save();syncCtx();render();return}
  const sc=e.target.closest("[data-sc]");if(sc&&!sc.disabled){S.scope=sc.dataset.sc;renderCtx();overlay();return}
  const pp=e.target.closest("[data-pop]");if(pp){togglePop(pp);return}
  const a=e.target.closest("[data-act]");if(!a)return;const act=a.dataset.act,b=S.sel.b,blk=BL()[b]||{};
@@ -1104,10 +1130,13 @@ if(window.self===window.top){$("prt").hidden=false;$("prt2").hidden=false;$("prt
 /* ---------- painéis ---------- */
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 const isMob=()=>matchMedia("(max-width:820px)").matches;
+function showHome(on){$("home").hidden=!on;S.home=on}
+$("home").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;showHome(false);store.set("seenHome","1");S.step="conteudo";if(isMob())S.sheet=true;location.hash=b.dataset.go;setTab(b.dataset.go)});
+$("homeBtn").onclick=()=>showHome(true);$("homeBtn").onkeydown=e=>{if(e.key==="Enter")showHome(true)};
 $("steps").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;const st=b.dataset.s;if(isMob()){S.sheet=!(S.sheet&&S.step===st)}S.step=st;save();syncPanels();$("panel").scrollTop=0});
 $("dbBtn").onclick=()=>{S.prevStep=S.step==="config"?S.prevStep:S.step;S.step=S.step==="config"?(S.prevStep||"conteudo"):"config";S.sheet=true;syncPanels()};
 $("cfgBack").onclick=()=>{S.step=S.prevStep||"conteudo";syncPanels()};
-const NEXT={conteudo:["visual","Próximo: Visual"],visual:["imprimir","Próximo: Imprimir"],imprimir:null};
+const NEXT={conteudo:["visual","Próximo: Aparência"],visual:["imprimir","Próximo: Imprimir"],imprimir:null};
 $("nextStep").onclick=()=>{const n=NEXT[S.step];if(!n)return;S.step=n[0];save();syncPanels();$("panel").scrollTop=0};
 $("pdf2").onclick=()=>makePDF(false);$("prt2").onclick=()=>$("prt").click();
 $("gChk").onchange=e=>{S.guides=e.target.checked;$("gBtn").style.color=S.guides?"var(--sel)":"";store.set("guides",S.guides?"1":"0");overlay()};
@@ -1255,7 +1284,8 @@ $("rText").addEventListener("input",e=>{S.env.remForm.text=e.target.value;save()
 $("rAdd").onclick=()=>{const f=S.env.remForm;if(!(f.text||"").trim()){toast("Escreva o texto do remetente.");$("rText").focus();return}const L=S.env.remL,rec={text:f.text.trim(),qty:f.qty||1};if(editR>=0){rec.k=L[editR].k;L[editR]=rec;editR=-1}else{rec.k="r"+uidk();L.push(rec)}f.text="";f.qty=1;remFormUI();save();render()};
 $("rCancel").onclick=()=>{editR=-1;S.env.remForm.text="";S.env.remForm.qty=1;remFormUI()};
 $("rList").addEventListener("click",e=>{const L=S.env.remL,d=e.target.closest("[data-del]");if(d){L.splice(+d.dataset.del,1);editR=-1;remFormUI();save();render();return}const li=e.target.closest("li[data-i]");if(!li)return;editR=+li.dataset.i;const r=L[editR];Object.assign(S.env.remForm,{text:r.text,qty:r.qty||1});remFormUI();select("t_nome",r.k)});
-function syncPanels(){const t=S.tab,g=G(),P=g.p;const STEP={nomes:"conteudo",menu:"conteudo",estilo:"visual",emblemas:"visual",bandeiras:"visual",moldura:"visual",papel:"imprimir",print:"imprimir",config:"config"};if(!["conteudo","visual","imprimir","config"].includes(S.step))S.step="conteudo";document.querySelectorAll("#steps [data-s]").forEach(b=>b.setAttribute("aria-current",b.dataset.s===S.step));$("panel").classList.toggle("open",!!S.sheet);const nx=NEXT[S.step];$("pfoot").hidden=!nx;if(nx)$("nextStep").textContent=nx[1]+(S.step==="imprimir"?"":" →");$("gChk").checked=!!S.guides;
+function syncPanels(){const t=S.tab,g=G(),P=g.p;const STEP={nomes:"conteudo",menu:"conteudo",estilo:"visual",emblemas:"visual",bandeiras:"visual",moldura:"visual",papel:"imprimir",print:"imprimir",config:"config"};if(!["conteudo","visual","imprimir","config"].includes(S.step))S.step="conteudo";document.querySelectorAll("#steps [data-s]").forEach(b=>b.setAttribute("aria-current",b.dataset.s===S.step));$("panel").classList.toggle("open",!!S.sheet);const nx=NEXT[S.step];$("pfoot").hidden=!nx;if(nx)$("nextStep").textContent=nx[1]+(S.step==="imprimir"?"":" →");$("gChk").checked=!!S.guides;$("s1lbl").textContent=t==="cardapio"?"Pratos":t==="etiquetas"?"Etiquetas":"Nomes";
+ const INTRO={conteudo:t==="prismas"?"Escreva ou cole os nomes, um em cada linha. Pode abreviar o posto: “VA Barroso” vira Vice-Almirante Barroso.":t==="etiquetas"?"Escolha o tipo de etiqueta, preencha os dados e clique em Adicionar. Repita para cada pessoa.":"Escreva os pratos, um em cada linha. Use # no começo da linha para um título, como “# Sobremesa”.",visual:"Escolha um modelo. Depois, se quiser, toque em qualquer texto na folha para mudar só ele.",imprimir:"Confira a folha ao lado e clique em Baixar PDF. Na impressora, escolha tamanho real (100%).",config:"Cadastre as autoridades para que os dados se preencham sozinhos nas etiquetas."};$("intro").textContent=INTRO[S.step]||"";
  document.querySelectorAll("[data-panel]").forEach(s=>{const p=s.dataset.panel;let v=STEP[p]===S.step;if(p==="menu"&&t!=="cardapio")v=false;if(p==="nomes"&&t==="cardapio"&&!M.per)v=false;s.hidden=!v});
  $("mCopiesBox").hidden=M.per;const et=t==="etiquetas",ty=S.env.type;$("envBox").hidden=!et;$("nameBox").hidden=et;$("secMil").hidden=ty!=="mil";$("secEsp").hidden=ty!=="esp";$("secEspd").hidden=ty!=="espd";$("secRem").hidden=ty!=="rem";$("envType").value=ty;if(et){renderVis();renderMil()}$("nomesTitle").textContent=et?"Etiquetas":t==="cardapio"?"Autoridades":"Nomes";if(S.step==="config")renderDB();$("paperTent").hidden=t==="etiquetas";$("paperLabel").hidden=t!=="etiquetas";
  if(t==="etiquetas"){const m=MODELS[g.model]||MODELS[0];$("brand").value=m.b;fillModels(m.b);$("model").value=m.id;const L=layout();$("modelInfo").textContent=`${br(P.faceW*10,1)} × ${br(P.faceH*10,1)} mm · ${L.cols} × ${L.rows} = ${L.per} por folha · papel ${PAPERS[g.paper].n}`;
@@ -1289,7 +1319,7 @@ new ResizeObserver(()=>schedule()).observe($("area"));
  $("fEndOn").checked=S.env.showEnd!==false;$("fEndBox").hidden=S.env.showEnd===false;wFormUI("esp");wFormUI("espd");remFormUI();formUI();renderDB();$("mTitle").value=M.title;$("mTitleB").value=M.titleB;$("mFront").value=M.front;$("mBack").value=M.back;$("mPer").checked=M.per;$("mCopies").value=M.copies;
  const sv=store.get("list");$("list").value=sv!==null?sv:SAMPLE;readList();renderPpl();
  await Promise.all([setImg("L",store.get("imgL")||ANCORA),setImg("R",store.get("imgR")||BRASAO),...Object.keys(GEN).map(async t=>{ART[t]=await loadImg(store.get("art."+t))}),...["700 20px Cinzel","600 20px Cormorant","italic 600 20px Cormorant","600 20px Montserrat","700 20px Playfair",'400 20px "Great Vibes"'].map(f=>document.fonts.load(f))]);
- await Promise.all(S.c.extra.map(async e=>{imgs[e.id]=await loadImg(store.get("emb."+e.id))}));S.c.extra=S.c.extra.filter(e=>imgs[e.id]);S.c.extra.forEach(e=>registerExtra(e.id));renderExtras();S.guides=store.get("guides")!=="0";$("gBtn").style.color=S.guides?"var(--sel)":"";flagImg("br");flagImg(S.c.flag.code);renderThemes();setTab(location.hash.slice(1)||"prismas");
+ await Promise.all(S.c.extra.map(async e=>{imgs[e.id]=await loadImg(store.get("emb."+e.id))}));S.c.extra=S.c.extra.filter(e=>imgs[e.id]);S.c.extra.forEach(e=>registerExtra(e.id));renderExtras();S.guides=store.get("guides")!=="0";if(store.get("seenHome")!=="1"&&!location.hash)showHome(true);$("gBtn").style.color=S.guides?"var(--sel)":"";flagImg("br");flagImg(S.c.flag.code);renderThemes();setTab(location.hash.slice(1)||"prismas");
  try{if(window.claude&&window.claude.use){const d=await window.claude.use("downloads");if(d)dl=d}}catch(e){}
 })();
 }
