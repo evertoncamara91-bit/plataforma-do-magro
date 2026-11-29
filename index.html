@@ -212,14 +212,50 @@ details.sec>summary{list-style:none;cursor:pointer;font-weight:700;font-size:16p
  #rail2{grid-column:1;grid-row:2;flex-direction:row;justify-content:space-around;padding:4px;border-right:0;border-top:1px solid var(--line)}#rail2 button{width:auto;flex:1;font-size:11px;padding:6px 2px}
  .ws{grid-column:1!important;grid-row:1!important}.panel.closed{display:block}.panel{width:auto!important}
  .dlp{left:0;width:auto}.vbar .zoom{display:none}.strip{padding:6px 8px}.th{width:92px}.vbar{padding:6px 8px;font-size:13px}}
+.chat{position:fixed;inset:0;z-index:40;background:var(--ws);display:flex;flex-direction:column}
+.chd .btn{white-space:nowrap}.chd{display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--chrome);border-bottom:1px solid var(--line)}
+.chbrand{display:flex;align-items:center;gap:8px;font:600 24px/1 Cormorant,Georgia,serif;color:var(--ink)}.chbrand svg{width:24px;height:24px}
+.chm{flex:1;overflow:auto;padding:24px 14px 30px}
+.chcol{max-width:760px;margin:0 auto}
+.msg{display:flex;gap:10px;margin:0 0 16px;animation:chin .25s ease}
+@keyframes chin{from{opacity:0;transform:translateY(6px)}}
+.msg .av{flex:none;width:36px;height:36px;border-radius:50%;background:var(--chrome);box-shadow:0 0 0 1px var(--line);display:grid;place-items:center;color:var(--ink)}.msg .av svg{width:20px;height:20px}
+.msg .bub{background:var(--chrome);border:1px solid var(--line);border-radius:4px 18px 18px 18px;padding:14px 16px;font-size:17px;line-height:1.5;color:var(--ink);max-width:100%;min-width:0;flex:1}
+.msg.me{justify-content:flex-end}.msg.me .bub{flex:none;max-width:80%;background:var(--acc);color:#fff;border:0;border-radius:18px 4px 18px 18px;white-space:pre-wrap}
+.msg.typing .bub{flex:none;color:var(--mute)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1.5px solid var(--line);background:var(--ws);border-radius:999px;padding:10px 16px;font-size:16px;font-weight:600;color:var(--ink);cursor:pointer;min-height:44px}
+.chip:hover{border-color:var(--acc);color:var(--acc)}.chip.pri{background:var(--ink);color:var(--chrome);border-color:var(--ink)}.chip.pri:hover{opacity:.9;color:var(--chrome)}
+.chip[aria-pressed=true]{background:var(--accbg);border-color:var(--acc);color:var(--acc)}
+.ccards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.ccard{border:1.5px solid var(--line);background:var(--ws);border-radius:14px;padding:12px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:16px;color:var(--ink)}
+.ccard:hover{border-color:var(--acc)}.ccard b{font-size:16px}.ccard small{color:var(--mute);font-size:13px;line-height:1.3}
+.ccard svg.mini{height:90px;width:auto}.ccard canvas{width:100%;height:auto;border-radius:4px;box-shadow:0 0 0 1px var(--line)}
+.ccard .ic{font-size:34px;line-height:1}
+.done .opts,.done .ccards,.done .chsel{display:none}.done .chback{display:none}
+.chback{background:none;border:0;color:var(--mute);font-size:14px;padding:8px 0 0;cursor:pointer;text-decoration:underline;display:block}
+.chsel{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.chsel select,.chsel input{font-size:16px;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--ws);color:var(--ink);min-height:44px;max-width:100%}
+.chin{background:var(--chrome);border-top:1px solid var(--line);padding:12px 14px}
+.chrow{display:flex;gap:10px;align-items:flex-end}.chrow textarea{flex:1;font:16px/1.45 inherit;font-family:inherit;padding:12px;border:1.5px solid var(--line);border-radius:14px;background:var(--ws);color:var(--ink);resize:vertical;min-height:90px;max-height:40vh}
+.chrow textarea:focus{outline:none;border-color:var(--acc)}.chrow .pbtn{width:auto;padding:13px 22px}
+.chres{list-style:none;padding:0;margin:10px 0 0;font-size:15px}.chres li{padding:6px 0;border-top:1px solid var(--line)}.chres small{color:var(--mute);display:block}
+.chprev{display:flex;gap:10px;overflow-x:auto;margin-top:12px;padding-bottom:4px}.chprev canvas.big{height:auto;width:min(100%,460px)}.chprev canvas{height:300px;width:auto;border-radius:4px;box-shadow:0 2px 10px #0002,0 0 0 1px var(--line);background:#fff;flex:none}
+.toast{z-index:60;position:fixed}
+@media(max-width:820px){.msg .av{display:none}.chd{padding:8px 10px}.msg .bub{font-size:16px;padding:12px}.chprev canvas{height:200px}.chopen{padding:6px 8px}.ccards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <style id="pageStyle"></style>
 </head>
 <body>
+<div class="chat" id="chat" hidden>
+<div class="chd"><span class="chbrand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26 16 5l12 21z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M10.5 26 16 16.5 21.5 26z" fill="#2f6bff"/></svg>Cerimonial</span><span style="flex:1"></span><button class="btn sm" id="chNew">Recomeçar</button><button class="btn sm" id="chEdit">Abrir editor</button></div>
+<div class="chm" id="chMsgs"><div class="chcol" id="chCol"></div></div>
+<div class="chin" id="chIn" hidden><div class="chcol chrow"><textarea id="chTxt" rows="4" placeholder="Escreva ou cole aqui…"></textarea><button class="pbtn" id="chSend">Enviar</button></div></div>
+</div>
 <header class="top">
 <img id="hdrlogo" alt="" hidden><span class="brandw" id="homeBtn" role="button" tabindex="0" title="Início"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26 16 5l12 21z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M10.5 26 16 16.5 21.5 26z" fill="#2f6bff"/></svg><span class="brand">Cerimonial</span></span>
 <nav class="tabs"><a href="#prismas" data-tab="prismas">Prismas</a><a href="#etiquetas" data-tab="etiquetas">Etiquetas</a><a href="#cardapio" data-tab="cardapio">Cardápio</a></nav>
 <span class="sp"></span>
+<button class="btn sm chopen" id="chatBtn">💬 Assistente</button>
 <button class="ib" id="undo" title="Desfazer (Ctrl+Z)" aria-label="Desfazer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
 <button class="ib" id="redo" title="Refazer (Ctrl+Shift+Z)" aria-label="Refazer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
 <button class="ib" id="prt" title="Imprimir" aria-label="Imprimir" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg></button>
@@ -1193,7 +1229,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const isMob=()=>matchMedia("(max-width:820px)").matches;
 function showHome(on){$("home").hidden=!on;S.home=on;if(on){$("homeMain").hidden=false;$("homeSize").hidden=true}}
 $("home").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;store.set("seenHome","1");location.hash=b.dataset.go;setTab(b.dataset.go);$("homeMain").hidden=true;$("homeSize").hidden=false;$("hsTitle").textContent=b.dataset.go==="etiquetas"?"Qual folha de etiquetas você tem?":b.dataset.go==="cardapio"?"Qual o tamanho do cardápio?":"Qual o tamanho dos prismas?";$("hsSub").textContent=b.dataset.go==="etiquetas"?"A marca e o número estão escritos na caixa da folha (por exemplo Pimaco A4263).":"Escolha um dos desenhos. Dá para mudar depois em Tamanho.";mountPapel("home");syncPanels()});
-$("homeBtn").onclick=()=>showHome(true);$("homeBtn").onkeydown=e=>{if(e.key==="Enter")showHome(true)};
+$("homeBtn").onclick=()=>openChat();$("homeBtn").onkeydown=e=>{if(e.key==="Enter")openChat()};
 $("dbBtn").onclick=()=>{if(S.panel!=="config")S.prevPanel=S.panel;S.panel=S.panel==="config"?(S.prevPanel||"nomes"):"config";S.sheet=true;syncPanels()};
 $("rail2").addEventListener("click",e=>{const b=e.target.closest("[data-rr]");if(!b)return;const r=b.dataset.rr;if(r==="tamanho"){openDl(true);return}if(isMob()){S.sheet=!(S.sheet&&S.panel===r);S.panel=r}else S.panel=S.panel===r?null:r;save();syncPanels();$("panel").scrollTop=0});
 function openDl(on){S.dl=on;$("dlPanel").hidden=!on;S.view=on?"sheet":"design";S.sel={b:null,item:null};closePop();renderCtx();syncPanels();render()}
@@ -1381,6 +1417,68 @@ $("gBtn").onclick=()=>{S.guides=!S.guides;$("gChk").checked=S.guides;$("gBtn").s
 $("area").addEventListener("wheel",e=>{if(!e.ctrlKey)return;e.preventDefault();S.zoom=Math.min(3,Math.max(.5,S.zoom*(e.deltaY<0?1.1:.9)));schedule(true)},{passive:false});
 $("area").addEventListener("pointerdown",e=>{if(e.target===$("area")||e.target===$("pages"))select(null,null)});
 new ResizeObserver(()=>schedule()).observe($("area"));
+/* ---------- assistente (conversa) ---------- */
+const CH={steps:[],hist:[],res:null};const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const CHLOGO=document.querySelector(".chbrand svg").outerHTML;
+function chNode(h){const d=document.createElement("div");d.innerHTML=h.trim();return d.firstElementChild}
+function chScroll(){const m=$("chMsgs");requestAnimationFrame(()=>m.scrollTo({top:m.scrollHeight,behavior:"smooth"}))}
+async function chBot(html){const t=chNode(`<div class="msg bot typing"><div class="av">${CHLOGO}</div><div class="bub">digitando…</div></div>`);$("chCol").append(t);chScroll();await wait(380);t.remove();const n=chNode(`<div class="msg bot"><div class="av">${CHLOGO}</div><div class="bub">${html}</div></div>`);$("chCol").append(n);chScroll();return n}
+function chMe(t){const n=chNode(`<div class="msg me"><div class="bub"></div></div>`);n.firstChild.textContent=t;$("chCol").append(n);chScroll();return n}
+function chChips(b,list,cb){const d=document.createElement("div");d.className="opts";list.forEach(([l,v,cls])=>{const x=document.createElement("button");x.className="chip"+(cls?" "+cls:"");x.textContent=l;x.onclick=()=>cb(v,l);d.append(x)});b.append(d);return d}
+function chCards(b,list,cb){const d=document.createElement("div");d.className="ccards";list.forEach(o=>{const x=document.createElement("button");x.className="ccard";x.innerHTML=(o.ic?`<span class="ic">${o.ic}</span>`:"")+(o.svg||"")+`<b>${o.t}</b>`+(o.s?`<small>${o.s}</small>`:"");if(o.cv)x.prepend(o.cv);x.onclick=()=>cb(o.v,o.t);d.append(x)});b.append(d);return d}
+function chInput(on,val,ph){$("chIn").hidden=!on;if(on){$("chTxt").value=val||"";$("chTxt").placeholder=ph||"Escreva ou cole aqui…";setTimeout(()=>$("chTxt").focus(),50)}chScroll()}
+let chOnSend=null;
+$("chSend").onclick=()=>{const v=$("chTxt").value.trim();if(!v){$("chTxt").focus();return}if(chOnSend)chOnSend(v)};
+$("chTxt").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();$("chSend").click()}});
+function chNext(i){let j=i+1;while(j<CH.steps.length&&CH.steps[j].skip&&CH.steps[j].skip())j++;return j}
+function chPrev(i){let j=i-1;while(j>0&&CH.steps[j].skip&&CH.steps[j].skip())j--;return j}
+async function chRun(i){if(i>=CH.steps.length)return;const st=CH.steps[i],h=CH.hist[i]={};chInput(false);chOnSend=null;
+ const n=await chBot(typeof st.q==="function"?st.q():st.q);h.bot=n;const b=n.querySelector(".bub");let fin=false;
+ const done=label=>{if(fin)return;fin=true;n.classList.add("done");chInput(false);chOnSend=null;h.me=chMe(label);save();chRun(chNext(i))};
+ st.ui(b,done);if(i>0&&!st.final){const bk=document.createElement("button");bk.className="chback";bk.textContent="← voltar e mudar a resposta anterior";bk.onclick=()=>chBack(i);b.append(bk)}}
+function chBack(i){const p=chPrev(i);for(let k=p;k<CH.hist.length;k++){const h=CH.hist[k];if(h){h.bot&&h.bot.remove();h.me&&h.me.remove()}}CH.hist.length=p;chRun(p)}
+function chStart(){$("chCol").replaceChildren();CH.steps=[S_WHAT];CH.hist=[];chRun(0)}
+function openChat(){$("chat").hidden=false;if(!$("chCol").children.length)chStart();else chScroll()}
+function closeChat(){$("chat").hidden=true;chInput(false);S.view="design";syncPanels();renderCtx();render()}
+$("chatBtn").onclick=openChat;$("chEdit").onclick=closeChat;$("chNew").onclick=chStart;
+const chBlank=()=>S.tab==="etiquetas"?(S.env.type==="mil"?S.env.mil:S.env.type==="rem"?S.env.remL:S.env.type==="esp"?S.env.espL:S.env.espdL).length:S.tab==="prismas"?people.length:1;
+function chRefresh(){readList();renderPpl();renderMil();renderWL("esp");renderWL("espd");remFormUI();$("envType").value=S.env.type;S.sel={b:null,item:null};S.cur=0;save();syncPanels();renderCtx();render()}
+function chThemeCv(k){const keep=S.c.theme,fl=S.c.flag.on,tab=S.tab,sv=ART.prismas,p=people[0]||{posto:"Vice-Almirante",nome:"Barroso"};S.c.theme=k;S.c.flag.on=false;S.tab="prismas";ART.prismas=null;const cv=document.createElement("canvas"),s=40,P={...GEN.prismas.def};cv.width=Math.round(P.faceW*s);cv.height=Math.round(P.faceH*s);facePE(cv.getContext("2d"),s,P,p);S.c.theme=keep;S.c.flag.on=fl;S.tab=tab;ART.prismas=sv;return cv}
+function chLayOpts(){const g=G(),keep=[g.mode,g.per],opts=[["exact",0]].concat((S.tab==="cardapio"?[1,4]:[2,4]).map(n=>["fill",n]));const o=opts.map(([m,n])=>{g.mode=m;if(n)g.per=n;const L=layout();return{v:m+":"+n,svg:miniSheet(L).replace("<svg",'<svg class="mini"'),t:m==="exact"?(S.tab==="cardapio"?"Tamanho padrão":"Tamanho padrão (cordame)"):n+" por folha",s:(m==="exact"?L.per+" por folha · ":"")+br(L.W*L.k,1)+" × "+br(L.FH*L.k,1)+" cm"}});g.mode=keep[0];g.per=keep[1];return o}
+const PSHORT={a4:"A4",a3:"A3",carta:"Carta",oficio:"Ofício"};
+const S_WHAT={q:()=>`Olá! Eu preparo o material do cerimonial pra você, é só responder umas perguntas.<br><b>O que vamos fazer hoje?</b>`,ui:(b,done)=>{chCards(b,[{v:"prismas",ic:"🪧",t:"Prismas",s:"Plaquinhas de mesa com o nome"},{v:"etiquetas",ic:"✉️",t:"Etiquetas",s:"Para envelopes e convites"},{v:"cardapio",ic:"🍽️",t:"Cardápio",s:"Menu dobrado para a mesa"}],(v,t)=>{location.hash=v;setTab(v);CH.steps=[S_WHAT,...FLOW[v]];done(t)})}};
+const S_SIZE={q:()=>S.tab==="cardapio"?`Qual o <b>tamanho do cardápio</b>?`:`Qual o <b>tamanho dos prismas</b>? O padrão é o do cordame que vocês já usam.`,ui:(b,done)=>{const pr=chChips(b,Object.keys(PAPERS).map(k=>["Folha "+PSHORT[k],k]),k=>{G().paper=k;save();draw()});pr.insertAdjacentHTML("afterbegin",'<span style="align-self:center;color:var(--mute);font-size:14px">Papel:</span>');let cards;
+ function draw(){pr.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",PSHORT[G().paper]===x.textContent.slice(6)));cards&&cards.remove();cards=chCards(b,chLayOpts(),(v,t)=>{const[m,n]=v.split(":");snap();G().mode=m;if(+n)G().per=+n;renderLay();chRefresh();done(t+" · folha "+PSHORT[G().paper])});const bk=b.querySelector(".chback");bk&&b.append(bk)}draw()}};
+const S_THEME={q:`Qual <b>modelo</b> você prefere? Depois dá para mudar qualquer detalhe no editor.`,ui:(b,done)=>chCards(b,Object.entries(THEMES).map(([k,v])=>({v:k,t:v.name,cv:chThemeCv(k)})),(v,t)=>{S.c.theme=v;renderThemes();chRefresh();done(t)})};
+const S_FLAG={q:`É visita de alguma <b>delegação estrangeira</b>? Posso colocar a bandeira do Brasil e a do país nos cantos.`,ui:(b,done)=>{chChips(b,[["Não, sem bandeiras","no"]],()=>{S.c.flag.on=false;$("flagOn").checked=false;chRefresh();done("Sem bandeiras")});const d=document.createElement("div");d.className="chsel";d.innerHTML=`<select aria-label="País">${$("flagCode").innerHTML}</select><button class="chip pri">Colocar bandeiras</button>`;b.append(d);const sel=d.querySelector("select");sel.value=S.c.flag.code;d.querySelector("button").onclick=()=>{const c=sel.value;S.c.flag.on=true;S.c.flag.code=c;$("flagOn").checked=true;$("flagCode").value=c;flagImg(c);flagPv();chRefresh();done("Sim: "+cname(c))}}};
+const S_NAMES={q:`Agora <b>cole os nomes</b> aqui embaixo, um em cada linha.<br><small style="color:var(--mute)">Pode abreviar o posto: “VA Barroso” vira Vice-Almirante Barroso. Para duas cópias, termine com x2.</small>`,ui:(b,done)=>{const cur=$("list").value.trim();if(cur)chChips(b,[[`Usar a lista que já está aqui (${people.length})`,"keep"]],()=>{done(cur.split("\n").slice(0,6).join("\n")+(people.length>6?`\n… e mais ${people.length-6}`:""))});
+ chInput(true,"","VA Barroso\nCA Nelson Leite\nCMG Afonso x2");chOnSend=v=>{snap();$("list").value=v;chRefresh();const ls=v.split("\n").filter(x=>x.trim());done(ls.slice(0,6).join("\n")+(ls.length>6?`\n… e mais ${ls.length-6}`:""))}}};
+const S_ETYPE={q:`Que tipo de <b>etiqueta</b>?`,ui:(b,done)=>chCards(b,[{v:"mil",ic:"🎖️",t:"Autoridades",s:"Militares e civis, com posto, cargo e endereço"},{v:"esp",ic:"💐",t:"Esposas",s:"Só o nome da esposa"},{v:"espd",ic:"✉️",t:"Esposas destinatárias",s:"Com “À Senhora”"},{v:"rem",ic:"📮",t:"Remetente",s:"Quem envia"}],(v,t)=>{S.env.type=v;chRefresh();done(t)})};
+const S_SHEET={q:`Qual <b>folha de etiquetas</b> você tem? A marca e o número estão escritos na caixa.`,ui:(b,done)=>{let codes;chChips(b,BRANDS.map(x=>[x,x]),br2=>{b.querySelectorAll(".opts:first-of-type .chip").forEach(x=>x.setAttribute("aria-pressed",x.textContent===br2));codes&&codes.remove();codes=chChips(b,MODELS.filter(m=>m.b===br2).map(m=>[m.c,m.id,"pri"]),id=>{const m=MODELS[id];snap();applyModel(G(),id);CH.est=!!m.est;chRefresh();done(m.b+" "+m.c)});const bk=b.querySelector(".chback");bk&&b.append(bk)})}};
+const S_ADDR={skip:()=>S.env.type!=="mil",q:`As etiquetas vão com <b>endereço</b>?`,ui:(b,done)=>chChips(b,[["Endereço funcional","func"],["Endereço residencial","res"],["Sem endereço","off"]],(v,l)=>{S.env.showEnd=v!=="off";$("fEndOn").checked=S.env.showEnd;if(v!=="off")F().endMode=v;chRefresh();done(l)})};
+const S_TRAT={skip:()=>S.env.type!=="esp"&&S.env.type!=="espd",q:`Coloco <b>“À Senhora”</b> em cima do nome?`,ui:(b,done)=>chChips(b,[["Sim, com “À Senhora”",1],["Não, só o nome",0]],(v,l)=>{CH.trat=!!v;done(l)})};
+function dbFind(p){if(!DB.length||!p.nome)return{r:null};const clean=t=>" "+norm(t||"").replace(/[^a-z0-9]+/g," ").trim()+" ",w=clean(p.nome).trim().split(" ").filter(x=>x.length>1);if(!w.length)return{r:null};let best=null,bs=0,tie=0;
+ for(const r of DB){const ws=clean((r.nome||"")+" "+(r.guerra||""));if(!w.every(x=>ws.includes(" "+x+" ")))continue;let sc=2;if(clean(r.guerra)===clean(p.nome))sc+=4;if(p.posto&&r.posto&&norm(p.posto).startsWith(norm(r.posto)))sc+=3;if(sc>bs){bs=sc;best=r;tie=0}else if(sc===bs)tie++}return{r:best,tie}}
+const S_ENAMES={q:()=>S.env.type==="mil"?`Agora <b>cole os nomes das autoridades</b>, um em cada linha.<br><small style="color:var(--mute)">${DB.length?`Eu procuro cada um no banco (${DB.length} cadastrados) e preencho posto, cargo e endereço sozinho.`:"O banco de autoridades ainda está vazio neste aparelho, então vou usar só o posto e o nome. Para preencher cargo e endereço sozinho, importe o banco no botão de banco de dados, lá em cima."} Pode abreviar: “VA Barroso”.</small>`:S.env.type==="rem"?`Escreva o <b>remetente</b> como deve sair na etiqueta (pode usar várias linhas). Eu encho uma folha inteira.`:`Agora <b>cole os nomes</b> das esposas, um em cada linha.`,
+ ui:(b,done)=>{const t=S.env.type;chInput(true,"",t==="mil"?"VA Barroso\nCA Nelson Leite":t==="rem"?"Remetente:\nComando do 1º Distrito Naval\nPraça Barão de Ladário, s/nº – Centro\nRio de Janeiro/RJ – CEP 20091-000":"Maria Silva\nAna Souza");
+ chOnSend=v=>{snap();const ls=v.split("\n").map(x=>x.trim()).filter(Boolean);CH.res=null;
+  if(t==="mil"){const f=F(),res=[];S.env.mil=ls.map(parse).filter(Boolean).map(p=>{const{r,tie}=dbFind(p);res.push({p,r,tie});return{k:"m"+uidk(),ref:r?r.nome:"",trat:f.trat||"Ao Senhor",forca:(r&&r.forca)||"Marinha",posto:(r&&r.posto)||p.posto||"",comp:(r&&r.comp)||"",nome:r?(f.nameMode==="guerra"&&r.guerra?r.guerra:r.nome):p.nome,cargo:(r&&r.cargo)||"",end:r?oneLine(f.endMode==="res"?r.res:r.end):"",qty:p.qty||1}});CH.res=res}
+  else if(t==="rem"){S.env.remL=[{k:"r"+uidk(),text:v,qty:layout().per}]}
+  else{const L=ls.map(x=>{const p=parse(x);return{k:"w"+uidk(),nome:p.nome,trat:"À Senhora",useTrat:CH.trat!==false,qty:p.qty||1}});if(t==="esp")S.env.espL=L;else S.env.espdL=L}
+  chRefresh();done(t==="rem"?v:ls.slice(0,6).join("\n")+(ls.length>6?`\n… e mais ${ls.length-6}`:""))}}};
+const S_MENU={q:`Escreva os <b>pratos</b>, um em cada linha. Para um título, comece com # (por exemplo “# Sobremesa”).<br><small style="color:var(--mute)">Deixei o cardápio atual aqui embaixo para você só trocar.</small>`,ui:(b,done)=>{chInput(true,M.front);chOnSend=v=>{snap();M.front=v;$("mFront").value=v;chRefresh();done(v.split("\n").filter(x=>x.trim()).slice(0,6).join("\n")+"…")}}};
+const S_COPIES={q:`Quantos <b>cardápios</b>? (um por lugar à mesa)`,ui:(b,done)=>{chChips(b,[5,10,20,30,50].map(n=>[String(n),n]),n=>{M.copies=n;$("mCopies").value=n;chRefresh();done(n+" cardápios")});const d=document.createElement("div");d.className="chsel";d.innerHTML=`<input type="number" min="1" max="200" placeholder="Outro número" style="width:160px"><button class="chip pri">Ok</button>`;b.append(d);d.querySelector("button").onclick=()=>{const n=Math.max(1,Math.min(200,+d.querySelector("input").value|0));if(!n)return;M.copies=n;$("mCopies").value=n;chRefresh();done(n+" cardápios")}}};
+const S_DONE={final:true,q:()=>{const n=items().length,L=layout(),pg=pagesOf(L).length,gd=GD();if(!n)return`Não encontrei nenhum nome na lista. Toque em “voltar” e cole de novo, um por linha.`;
+ let h=`<b>Pronto!</b> Fiz ${n} ${n===1?gd.one:gd.many} em ${pg} folha${pg>1?"s":""} ${PSHORT[G().paper]}.`;
+ if(CH.res&&S.tab==="etiquetas"&&S.env.type==="mil"){const ok=CH.res.filter(x=>x.r).length,miss=CH.res.length-ok;h+=DB.length?` Encontrei ${ok} de ${CH.res.length} no banco${miss?`; ${miss===1?"o outro ficou":"os outros ficaram"} só com posto e nome`:""}.`:"";
+  h+=`<ul class="chres">${CH.res.map(({p,r,tie})=>`<li>${r?"✅":"⚠️"} <b>${esc([r?r.posto:p.posto,r?r.nome:p.nome].filter(Boolean).join(" "))}</b><small>${r?esc(r.cargo||"sem cargo no banco")+(tie?" · há outro com nome parecido, confira":""):DB.length?"não achei no banco, confira posto e cargo no editor":"preenchido só com o que você escreveu"}</small></li>`).join("")}</ul>`}
+ if(S.tab==="etiquetas"&&CH.est)h+=`<p style="margin:10px 0 0;color:var(--mute);font-size:15px">As medidas dessa folha são aproximadas. Antes de imprimir tudo, baixe o <b>teste de alinhamento</b> e confira numa folha comum.</p>`;
+ return h+`<div class="chprev"></div><p style="margin:12px 0 0">Ficou bom? Baixe o PDF e imprima em <b>tamanho real (100%)</b>. Se quiser mudar alguma coisa, abra o editor.</p>`},
+ ui:(b,done)=>{if(!items().length){const bk=document.createElement("button");bk.className="chip";bk.textContent="← Voltar";bk.onclick=()=>chBack(CH.steps.indexOf(S_DONE));b.append(bk);return}
+  const pv=b.querySelector(".chprev"),L=layout(),pg=pagesOf(L),LD=layoutDesign(),first=designItems()[0]||null;{const cv=document.createElement("canvas");cv.className="big";drawPage(cv,60,[{p:first,slot:0}],0,LD,false,false);pv.append(cv)}LAY=L;pg.slice(0,3).forEach((list,i)=>{const cv=document.createElement("canvas");drawPage(cv,26,list,i,L,false,false);pv.append(cv)});render();
+  const o=[["⬇ Baixar PDF","pdf","pri"]];if(window.self===window.top)o.push(["🖨 Imprimir","prt"]);if(S.tab==="etiquetas")o.push(["Teste de alinhamento","test"]);o.push(["✏️ Ajustar no editor","edit"],["Fazer outro","new"]);
+  chChips(b,o,v=>{if(v==="pdf")makePDF(false);else if(v==="test")makePDF(true);else if(v==="prt")$("prt").click();else if(v==="edit")closeChat();else chStart()})}};
+const FLOW={prismas:[S_SIZE,S_THEME,S_FLAG,S_NAMES,S_DONE],etiquetas:[S_ETYPE,S_SHEET,S_THEME,S_FLAG,S_ADDR,S_TRAT,S_ENAMES,S_DONE],cardapio:[S_SIZE,S_THEME,S_FLAG,S_MENU,S_COPIES,S_DONE]};
 (async()=>{
  $("hdrlogo").src=ANCORA;for(const t in GEN)S.g[t]=freshGen(t);
  try{const o=JSON.parse(store.get("state")||"null");if(o){Object.assign(S.c,o.c||{});S.c.flag={on:false,code:"it",swap:false,only:false,...(o.c&&o.c.flag)};S.c.extra=Array.isArray(o.c&&o.c.extra)?o.c.extra:[];for(const t in GEN)if(o.g&&o.g[t])S.g[t]={...S.g[t],...o.g[t],p:{...GEN[t].def,...o.g[t].p}};Object.assign(S.menu,o.menu||{});{const d=S.env,e=o.env||{};S.env={...d,...e,form:{...d.form,...(e.form||{})},esp:{...d.esp,...(e.esp||{})},espd:{...d.espd,...(e.espd||{})},mil:Array.isArray(e.mil)?e.mil:[],wForm:{esp:{...d.wForm.esp,...((e.wForm||{}).esp||{})},espd:{...d.wForm.espd,...((e.wForm||{}).espd||{})}},remForm:{...d.remForm,...(e.remForm||{})}};const E2=S.env,uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -1393,7 +1491,8 @@ new ResizeObserver(()=>schedule()).observe($("area"));
  $("fEndOn").checked=S.env.showEnd!==false;$("fEndBox").hidden=S.env.showEnd===false;wFormUI("esp");wFormUI("espd");remFormUI();formUI();renderDB();$("mTitle").value=M.title;$("mTitleB").value=M.titleB;$("mFront").value=M.front;$("mBack").value=M.back;$("mPer").checked=M.per;$("mCopies").value=M.copies;
  const sv=store.get("list");$("list").value=sv!==null?sv:SAMPLE;readList();renderPpl();
  await Promise.all([setImg("L",store.get("imgL")||ANCORA),setImg("R",store.get("imgR")||BRASAO),...Object.keys(GEN).map(async t=>{ART[t]=await loadImg(store.get("art."+t))}),...["700 20px Cinzel","600 20px Cormorant","italic 600 20px Cormorant","600 20px Montserrat","700 20px Playfair",'400 20px "Great Vibes"'].map(f=>document.fonts.load(f))]);
- await Promise.all(S.c.extra.map(async e=>{imgs[e.id]=await loadImg(store.get("emb."+e.id))}));S.c.extra=S.c.extra.filter(e=>imgs[e.id]);S.c.extra.forEach(e=>registerExtra(e.id));renderExtras();S.guides=store.get("guides")!=="0";if(store.get("seenHome")!=="1"&&!location.hash)showHome(true);$("gBtn").style.color=S.guides?"var(--sel)":"";flagImg("br");flagImg(S.c.flag.code);renderThemes();setTab(location.hash.slice(1)||"prismas");
+
+ await Promise.all(S.c.extra.map(async e=>{imgs[e.id]=await loadImg(store.get("emb."+e.id))}));S.c.extra=S.c.extra.filter(e=>imgs[e.id]);S.c.extra.forEach(e=>registerExtra(e.id));renderExtras();S.guides=store.get("guides")!=="0";if(!/editor/.test(location.search))openChat();$("gBtn").style.color=S.guides?"var(--sel)":"";flagImg("br");flagImg(S.c.flag.code);renderThemes();setTab(location.hash.slice(1)||"prismas");
  try{if(window.claude&&window.claude.use){const d=await window.claude.use("downloads");if(d)dl=d}}catch(e){}
 })();
 }
